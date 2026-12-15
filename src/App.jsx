@@ -22,6 +22,10 @@ const PATHS = {
   support: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.5" /><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9" /></>,
   bulb: <path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0012 3z" />,
   monitor: <><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></>,
+  clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></>,
+  folder: <path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />,
+  devices: <><rect x="2" y="4" width="14" height="10" rx="2" /><path d="M6 18h6M9 14v4" /><rect x="18" y="8" width="4" height="10" rx="1.5" /></>,
+  arrowup: <path d="M12 19V5M5 12l7-7 7 7" />,
   calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></>,
 }
 const Icon = ({ name, size = 28 }) => (
@@ -71,6 +75,13 @@ const NAV_RIGHT = [['contacto', 'Contacto']]
 export default function App() {
   const [open, setOpen] = useState(false)
   const [menu, setMenu] = useState(false)
+  const [showTop, setShowTop] = useState(false)
+  useEffect(() => {
+    const on = () => setShowTop(window.scrollY > 500)
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
   const [sel, setSel] = useState('ecommerce')
   const navRef = useRef(null)
   useEffect(() => {
@@ -158,16 +169,19 @@ export default function App() {
           </div>
           <div className="container stats">
             <div className="stat">
+              <div className="stat-icon"><Icon name="clock" size={24} /></div>
               <div className="stat-num"><Counter to={15} prefix="+" /></div>
               <b>años de experiencia</b>
               <span>desarrollando software profesional</span>
             </div>
             <div className="stat">
+              <div className="stat-icon"><Icon name="folder" size={24} /></div>
               <div className="stat-num"><Counter to={TOTAL_PROJECTS} prefix="+" /></div>
               <b>proyectos en portafolio</b>
               <span>web, móviles, juegos y sistemas</span>
             </div>
             <div className="stat">
+              <div className="stat-icon"><Icon name="devices" size={24} /></div>
               <div className="stat-num"><Counter to={6} /></div>
               <b>plataformas</b>
               <span>Web · Android · iOS · Windows · Linux · Mac</span>
@@ -300,6 +314,10 @@ export default function App() {
           <span>© {new Date().getFullYear()} CRONOSF DEV · Lima, Perú</span>
         </div>
       </footer>
+
+      <button type="button" className={`to-top ${showTop ? 'show' : ''}`} aria-label="Volver arriba" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+        <Icon name="arrowup" size={22} />
+      </button>
     </>
   )
 }
