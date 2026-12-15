@@ -49,6 +49,7 @@ export const PROJECTS = [
         { title: 'Tienda móvil con Flutter y MySQL', tech: 'Flutter · MySQL', text: 'Aplicación de tienda en línea conectada a una base de datos MySQL: catálogo de productos, carrito y gestión de pedidos desde el móvil.' },
       ]},
       { id: 'corporativas', label: 'Corporativas', items: [
+        { title: 'Full Ice E.I.R.L', tech: 'PHP · MySQL · Panel admin', text: 'Sitio web de empresa de aire acondicionado: servicios, planes y precios, equipo, testimonios, preguntas frecuentes y solicitud de cotización en línea. Incluye panel de administración para gestionar contenidos, mensajes y formularios recibidos, y una API que alimenta su aplicativo móvil.' },
         { title: 'Risava Company', tech: 'React · Web corporativa', text: 'Sitio web corporativo de la empresa Risava: presentación de servicios, identidad de marca y contacto, con carga rápida y diseño adaptable.' },
         { title: 'Catálogo industrial CIRSA', tech: 'HTML · CSS · JavaScript', text: 'Sitio corporativo con catálogo por categorías de producto: acoples, abrazaderas y adaptadores hidráulicos, con fichas claras y navegación por familia.' },
         { title: 'Portal de salud "Mes del corazón"', tech: 'HTML · PHP', text: 'Sitio informativo de prevención cardiovascular (chequeos médicos, hábitos) con formulario de contacto por correo.' },
@@ -73,8 +74,11 @@ export const PROJECTS = [
       { id: 'erp', label: 'ERP', items: [
         { title: 'Sistema de inventario', tech: 'Python · Base de datos', text: 'Control de productos y existencias: altas, bajas, consultas y reportes de stock para pequeños y medianos negocios.' },
       ]},
+      { id: 'a-medida', label: 'A medida', items: [
+        { title: 'Full Ice App — aplicativo a medida', tech: 'Flutter · API REST · Android/iOS', text: 'Aplicación móvil de gestión para una empresa de aire acondicionado: empresas y clientes, visitas técnicas, informes y reportes, adendas, marcación de asistencia, historial, envío por correo y módulo de administración. Conectada a la web mediante API.' },
+      ]},
       { id: 'utilidades', label: 'Utilidades PC', items: [
-        { title: 'PC Remote', tech: 'Python', text: 'Herramienta para controlar tu PC a distancia desde otro dispositivo: acciones remotas rápidas sin instalar software pesado.' },
+        { title: 'PC Remote', tech: 'Flutter · Python', text: 'App móvil con inicio de sesión y pantalla de control para manejar tu PC a distancia, junto a un agente en Python que ejecuta las acciones en el equipo.' },
         { title: 'LimpiadorPC', tech: 'Python · Tkinter', text: 'App de escritorio para Windows que limpia archivos basura, mueve carpetas pesadas a otro disco mediante junctions y audita rutas en proyectos. Se distribuye como .exe.' },
       ]},
       { id: 'agendas', label: 'Agendas', items: [
