@@ -1,19 +1,69 @@
 import { useState, useEffect, useRef } from 'react'
+import GameCanvas from './GameCanvas.jsx'
 import { CONTACT, SERVICES, SCOPE, GAMES, STACK, PROJECTS } from './data.js'
 
-const Icon = ({ name }) => {
-  const p = { width: 28, height: 28, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' }
-  switch (name) {
-    case 'web': return <svg {...p}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg>
-    case 'mobile': return <svg {...p}><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18.5h2" /></svg>
-    case 'code': return <svg {...p}><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></svg>
-    case 'cloud': return <svg {...p}><path d="M7 18a4.5 4.5 0 01-.5-8.97A6 6 0 0118 10a4 4 0 010 8H7z" /></svg>
-    case 'mail': return <svg {...p}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
-    case 'phone': return <svg {...p}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" /></svg>
-    case 'pin': return <svg {...p}><path d="M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
-    default: return null
-  }
+const PATHS = {
+  web: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></>,
+  mobile: <><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18.5h2" /></>,
+  code: <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />,
+  cloud: <path d="M7 18a4.5 4.5 0 01-.5-8.97A6 6 0 0118 10a4 4 0 010 8H7z" />,
+  mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></>,
+  phone: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" />,
+  pin: <><path d="M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></>,
+  cart: <><circle cx="9" cy="20" r="1.5" /><circle cx="18" cy="20" r="1.5" /><path d="M2 3h3l2.6 12.4a2 2 0 002 1.6h7.8a2 2 0 002-1.5L21 8H6" /></>,
+  building: <><rect x="4" y="3" width="10" height="18" rx="1" /><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2" /></>,
+  game: <><rect x="2" y="7" width="20" height="11" rx="5" /><path d="M7 10v5M4.5 12.5h5M15.5 11h.01M18 14h.01" /></>,
+  layers: <path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" />,
+  panel: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M9 9v11" /></>,
+  server: <><rect x="3" y="3" width="18" height="7" rx="2" /><rect x="3" y="14" width="18" height="7" rx="2" /><path d="M7 6.5h.01M7 17.5h.01" /></>,
+  db: <><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></>,
+  card: <><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20M6 15h4" /></>,
+  zap: <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />,
+  support: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.5" /><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9" /></>,
+  bulb: <path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0012 3z" />,
+  monitor: <><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></>,
+  calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></>,
 }
+const Icon = ({ name, size = 28 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{PATHS[name]}</svg>
+)
+
+const SUB_ICON = { ecommerce: 'cart', corporativas: 'building', 'juegos-web': 'web', 'juegos-app': 'mobile', sap: 'db', erp: 'layers', 'a-medida': 'code', utilidades: 'monitor', agendas: 'calendar' }
+const GROUP_ICON = { web: 'web', juegos: 'game', soluciones: 'layers' }
+
+function useInView(ref) {
+  const [seen, setSeen] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect() } }, { threshold: 0.4 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [ref])
+  return seen
+}
+
+function Counter({ to, prefix = '', suffix = '', duration = 1600 }) {
+  const ref = useRef(null)
+  const seen = useInView(ref)
+  const [n, setN] = useState(0)
+  useEffect(() => {
+    if (!seen) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setN(to); return }
+    let raf, t0
+    const tick = (t) => {
+      if (t0 === undefined) t0 = t
+      const k = Math.min((t - t0) / duration, 1)
+      setN(Math.round(to * (1 - Math.pow(1 - k, 3))))
+      if (k < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [seen, to, duration])
+  return <span ref={ref}>{prefix}{n}{suffix}</span>
+}
+
+const TOTAL_PROJECTS = PROJECTS.reduce((n, g) => n + g.subs.reduce((m, x) => m + x.items.length, 0), 0)
 
 const NAV_LEFT = [['inicio', 'Inicio'], ['servicios', 'Servicios']]
 const NAV_RIGHT = [['contacto', 'Contacto']]
@@ -63,7 +113,7 @@ export default function App() {
                   <div className="dd-col" key={g.id}>
                     <strong>{g.label}</strong>
                     {g.subs.map((x) => (
-                      <button type="button" key={x.id} onClick={() => pick(x.id)}>→ {x.label}</button>
+                      <button type="button" key={x.id} onClick={() => pick(x.id)}>{x.label}</button>
                     ))}
                   </div>
                 ))}
@@ -107,11 +157,24 @@ export default function App() {
             </div>
           </div>
           <div className="container stats">
-            <div><strong>+15</strong><span>años de experiencia</span></div>
-            <div><strong>Web · Móvil · Sistemas</strong><span>soluciones de punta a punta</span></div>
-            <div><strong>Lima, Perú</strong><span>atención a todo el país y el exterior</span></div>
+            <div className="stat">
+              <div className="stat-num"><Counter to={15} prefix="+" /></div>
+              <b>años de experiencia</b>
+              <span>desarrollando software profesional</span>
+            </div>
+            <div className="stat">
+              <div className="stat-num"><Counter to={TOTAL_PROJECTS} prefix="+" /></div>
+              <b>proyectos en portafolio</b>
+              <span>web, móviles, juegos y sistemas</span>
+            </div>
+            <div className="stat">
+              <div className="stat-num"><Counter to={3} /></div>
+              <b>plataformas</b>
+              <span>Web · Android · iOS</span>
+            </div>
           </div>
-        </section>
+        
+</section>
 
         <section id="servicios" className="section">
           <div className="container">
@@ -126,10 +189,19 @@ export default function App() {
                 </article>
               ))}
             </div>
-            <h3 className="sub">SOLUCIONES A TU ALCANCE</h3>
-            <ul className="scope">
-              {SCOPE.map((s) => <li key={s}>{s}</li>)}
-            </ul>
+            <div className="sub-head">
+              <p className="eyebrow">Todo en un solo equipo</p>
+              <h3 className="sub">Soluciones a tu alcance</h3>
+            </div>
+            <div className="scope">
+              {SCOPE.map((s) => (
+                <div className="scope-item" key={s.title}>
+                  <div className="scope-icon"><Icon name={s.icon} size={22} /></div>
+                  <div><b>{s.title}</b><span>{s.text}</span></div>
+                </div>
+              ))}
+            </div>
+
           </div>
         </section>
 
@@ -140,22 +212,29 @@ export default function App() {
             <div className="ptabs">
               {PROJECTS.map((g) => (
                 <div key={g.id} className="pgroup">
-                  <span>{g.label}</span>
+                  <span><Icon name={GROUP_ICON[g.id]} size={16} /> {g.label}</span>
                   {g.subs.map((x) => (
-                    <button type="button" key={x.id} className={x.id === sel ? 'on' : ''} onClick={() => setSel(x.id)}>{x.label}</button>
+                    <button type="button" key={x.id} className={x.id === sel ? 'on' : ''} onClick={() => setSel(x.id)}><Icon name={SUB_ICON[x.id]} size={15} /> {x.label}</button>
                   ))}
                 </div>
               ))}
             </div>
-            <h3 className="path">{group.label} <i>→</i> {current.label}</h3>
+            <h3 className="path"><Icon name={SUB_ICON[sel]} size={20} /> {group.label} <i>/</i> {current.label} <em>{current.items.length} {current.items.length === 1 ? "proyecto" : "proyectos"}</em></h3>
             {current.items.length ? (
               <div className="grid3">
-                {current.items.map((it) => (
-                  <article className="card" key={it.title}>
-                    <span className="tag">{it.tech}</span>
+                {current.items.map((it, i) => (
+                  <article className="card pcard" key={it.title}>
+                    <div className="pcard-top">
+                      <div className="icon"><Icon name={SUB_ICON[sel]} /></div>
+                      <span className="pnum">{String(i + 1).padStart(2, '0')}</span>
+                    </div>
                     <h3>{it.title}</h3>
                     <p>{it.text}</p>
+                    <div className="chips-sm">
+                      {it.tech.split(' · ').map((t) => <span key={t}>{t}</span>)}
+                    </div>
                   </article>
+
                 ))}
               </div>
             ) : (
@@ -165,17 +244,28 @@ export default function App() {
               </div>
             )}
 
-            <h2 className="mt">Juegos</h2>
-            <p className="lead narrow">También desarrollamos videojuegos, muchos de ellos construidos junto a Claude, la IA de Anthropic.</p>
-            <div className="grid3">
-              {GAMES.map((g) => (
-                <article className="card game" key={g.title}>
-                  <h3>{g.title}</h3>
-                  <p>{g.text}</p>
-                </article>
-              ))}
+            <div className="games">
+              <div>
+                <p className="eyebrow">Level up</p>
+                <h2>Juegos</h2>
+                <p className="lead narrow">También desarrollamos videojuegos multijugador, de cartas y 2D, construidos con apoyo de IA para llegar más rápido al siguiente nivel.</p>
+                <div className="game-list">
+                  {GAMES.map((g, i) => (
+                    <article className="game-item" key={g.title}>
+                      <div className="icon"><Icon name={['web', 'mobile', 'bulb'][i]} /></div>
+                      <div><h3>{g.title}</h3><p>{g.text}</p></div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+              <div className="console">
+                <div className="console-bar"><i /><i /><i /><span>CRONOSF_RUNNER.exe</span></div>
+                <GameCanvas />
+                <div className="console-foot">▶ demo 2D · hecho con canvas</div>
+              </div>
             </div>
-          </div>
+          
+</div>
         </section>
 
         <section id="contacto" className="section">

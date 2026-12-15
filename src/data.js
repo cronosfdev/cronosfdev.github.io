@@ -15,18 +15,18 @@ export const SERVICES = [
 ]
 
 export const SCOPE = [
-  'Sitios corporativos y portales',
-  'Tiendas online y e-commerce',
-  'Apps móviles iOS & Android',
-  'Sistemas de gestión a medida',
-  'Paneles de administración',
-  'APIs y backend',
-  'Bases de datos y migraciones',
-  'Pasarelas de pago e integraciones',
-  'Automatización de procesos',
-  'Videojuegos web y móviles',
-  'Mantenimiento y soporte',
-  'Consultoría técnica',
+  { icon: 'web', title: 'Sitios corporativos y portales', text: 'Presencia profesional, rápida y optimizada para buscadores.' },
+  { icon: 'cart', title: 'Tiendas online y e-commerce', text: 'Catálogo, carrito, pagos y gestión de pedidos.' },
+  { icon: 'mobile', title: 'Apps móviles iOS & Android', text: 'Aplicaciones nativas y multiplataforma con Flutter.' },
+  { icon: 'layers', title: 'Sistemas de gestión a medida', text: 'ERP, inventarios y flujos de trabajo a tu medida.' },
+  { icon: 'panel', title: 'Paneles de administración', text: 'Control total de tus datos, usuarios y contenidos.' },
+  { icon: 'server', title: 'APIs y backend', text: 'Servicios seguros y escalables para tus apps.' },
+  { icon: 'db', title: 'Bases de datos y migraciones', text: 'Diseño, optimización y traslado sin perder información.' },
+  { icon: 'card', title: 'Pasarelas de pago e integraciones', text: 'PayPal, facturación electrónica y servicios de terceros.' },
+  { icon: 'zap', title: 'Automatización de procesos', text: 'Menos tareas repetitivas, más tiempo para tu negocio.' },
+  { icon: 'game', title: 'Videojuegos web y móviles', text: 'Juegos multijugador, cartas, 2D y más.' },
+  { icon: 'support', title: 'Mantenimiento y soporte', text: 'Actualizaciones, mejoras y atención cuando la necesites.' },
+  { icon: 'bulb', title: 'Consultoría técnica', text: 'Te ayudamos a elegir la mejor tecnología para tu idea.' },
 ]
 
 export const GAMES = [
