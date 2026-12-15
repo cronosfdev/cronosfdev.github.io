@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import GameCanvas from './GameCanvas.jsx'
 import Art from './Art.jsx'
-import { CONTACT, SERVICES, SCOPE, GAMES, STACK, PROJECTS, SOCIALS } from './data.js'
+import { CONTACT, SERVICES, SCOPE, GAMES, STACK, PROJECTS, SOCIALS, PORTFOLIO } from './data.js'
 import { BIO } from './bio.js'
 import { FAQ, SERVICE_PAGES, SERVICE_LINKS, matchRoute, findSub } from './seo.js'
 
@@ -387,7 +387,35 @@ function Home({ sel, setSel }) {
         </div>
       </section>
 
-      <section id="faq" className="section">
+      <section id="portfolio-webs" className="section">
+        <div className="container">
+          <p className="eyebrow">Sitios que hemos diseñado</p>
+          <h2>PORTFOLIO WEBS</h2>
+          <p className="lead narrow">Sitios web reales y en línea, diseñados para verse bien tanto en computadora como en celular.</p>
+          <div className="portfolio">
+            {PORTFOLIO.map((w) => (
+              <article className="site-card" key={w.id}>
+                <a className="devices" href={w.url} target="_blank" rel="noopener noreferrer" aria-label={`Visitar ${w.name}`}>
+                  <div className="browser">
+                    <div className="browser-bar"><i /><i /><i /><span>{w.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span></div>
+                    <img src={`/portfolio/${w.id}-desktop.jpg`} alt={`${w.name} en computadora`} loading="lazy" width="960" height="600" />
+                  </div>
+                  <div className="phone">
+                    <img src={`/portfolio/${w.id}-mobile.jpg`} alt={`${w.name} en celular`} loading="lazy" width="390" height="844" />
+                  </div>
+                  <span className="shine" />
+                </a>
+                <h3>{w.name}</h3>
+                <p>{w.text}</p>
+                <div className="chips-sm">{w.tags.map((t) => <span key={t}>{t}</span>)}</div>
+                <a className="more" href={w.url} target="_blank" rel="noopener noreferrer">Visitar sitio ↗</a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" className="section alt">
         <div className="container">
           <p className="eyebrow">Resolvemos tus dudas</p>
           <h2>Preguntas frecuentes</h2>

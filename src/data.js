@@ -116,3 +116,12 @@ export const PROJECTS = [
     ],
   },
 ]
+
+// Sitios web publicados (miniaturas en /public/portfolio, generadas con scripts/shots.mjs)
+export const PORTFOLIO = [
+  { id: 'riva', name: 'The RIVA Company', url: 'https://www.therivacompany.com/', text: 'Sitio corporativo en inglés para pisos de madera de roble europeo, con colecciones, proyectos, showrooms y CMS propio.', tags: ['React', 'Supabase', 'CMS'] },
+  { id: 'fullice', name: 'Full Ice Perú', url: 'https://fulliceperu.com/', text: 'Aire acondicionado en Lima: servicios, cotización en línea y panel de administración, conectado a su app móvil.', tags: ['PHP', 'MySQL', 'Panel admin'] },
+  { id: 'blackdrama', name: 'Blackdrama Shop', url: 'https://theblackdrama.com/', text: 'Tienda online de streetwear premium con catálogo visual, pagos con Mercado Pago y Yape, y app Android.', tags: ['E-commerce', 'Pagos'] },
+  { id: 'charo', name: 'Disfraces Charos', url: 'https://disfracescharos.com/', text: 'Tienda online de disfraces con catálogo, carrito, checkout, panel de administración y facturación electrónica.', tags: ['PHP', 'MySQL', 'SUNAT'] },
+  { id: 'cirsa', name: 'CIRSA Perú', url: 'https://cirsaperu.com/', text: 'Sitio corporativo con catálogo de mangueras, acoples y productos industriales para la industria y la minería.', tags: ['HTML', 'CSS', 'JavaScript'] },
+]
