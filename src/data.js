@@ -123,5 +123,6 @@ export const PORTFOLIO = [
   { id: 'fullice', name: 'Full Ice Perú', url: 'https://fulliceperu.com/', text: 'Aire acondicionado en Lima: servicios, cotización en línea y panel de administración, conectado a su app móvil.', tags: ['PHP', 'MySQL', 'Panel admin'] },
   { id: 'blackdrama', name: 'Blackdrama Shop', url: 'https://theblackdrama.com/', text: 'Tienda online de streetwear premium con catálogo visual, pagos con Mercado Pago y Yape, y app Android.', tags: ['E-commerce', 'Pagos'] },
   { id: 'charo', name: 'Disfraces Charos', url: 'https://disfracescharos.com/', text: 'Tienda online de disfraces con catálogo, carrito, checkout, panel de administración y facturación electrónica.', tags: ['PHP', 'MySQL', 'SUNAT'] },
+  { id: 'dabrezz', name: 'Dabrezz Store', url: 'https://dabrezzstore.com/', text: 'Tienda online de consolas retro, videojuegos y coleccionables con envíos a todo el Perú, catálogo con filtros, cuentas de cliente y panel de administración (CMS).', tags: ['Next.js', 'PHP', 'MySQL', 'CMS'] },
   { id: 'cirsa', name: 'CIRSA Perú', url: 'https://cirsaperu.com/', text: 'Sitio corporativo con catálogo de mangueras, acoples y productos industriales para la industria y la minería.', tags: ['HTML', 'CSS', 'JavaScript'] },
 ]

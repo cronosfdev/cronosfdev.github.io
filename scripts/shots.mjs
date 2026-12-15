@@ -9,6 +9,7 @@ const SITES = [
   ['blackdrama', 'https://theblackdrama.com/'],
   ['charo', 'https://disfracescharos.com/'],
   ['cirsa', 'https://cirsaperu.com/'],
+  ['dabrezz', 'https://dabrezzstore.com/'],
 ]
 const UA_M = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
 const UA_D = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
@@ -36,7 +37,7 @@ try {
   const once = (method, ms = 25000) => new Promise((res) => { const w = { method, resolve: res }; waiters.push(w); setTimeout(res, ms) })
 
   await send('Page.enable')
-  const DISMISS = `(() => { const els=[...document.querySelectorAll('button,a,[role=button]')]; const pick=(re)=>els.find(e=>re.test((e.innerText||'').trim()) && e.offsetParent!==null); const b=pick(/solo (las )?esenciales|solo necesarias|rechazar/i)||pick(/aceptar|accept|entendido|de acuerdo/i); if(b){b.click();return true} return false })()`
+  const DISMISS = `(() => { const els=[...document.querySelectorAll('button,a,[role=button]')]; const pick=(re)=>els.find(e=>re.test((e.innerText||'').trim()) && e.offsetParent!==null); const b=pick(/solo (las )?esenciales|solo necesarias|rechazar/i)||pick(/aceptar|accept|entendido|de acuerdo/i); if(b)b.click(); els.filter(e=>(/^(×|✕|✖|x)$/i.test((e.innerText||'').trim())||/cerrar|close/i.test(e.getAttribute('aria-label')||''))&&e.offsetParent!==null).forEach(e=>e.click()); return !!b })()`
 
   for (const [name, url] of SITES.filter(([n]) => !only || only === 'all' || n === only)) {
     for (const mode of ['d', 'm']) {
