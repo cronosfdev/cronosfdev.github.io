@@ -104,8 +104,8 @@ export const PROJECTS = [
       ]},
       { id: 'utilidades', label: 'Utilidades PC', items: [
         { title: 'TRADUCING — Escucha. Traduce. Conecta.', img: '/games/traducing.png', tech: 'Python · Whisper · Piper · Windows', text: 'Traductor de voz en tiempo real para Windows: captura el audio del PC (Meet, Zoom, Discord, navegadores), lo reconoce, lo traduce y lo lee en tu idioma con voz natural, sin configurar nada en esas apps. Funciona con modelos locales sin conexión y también traduce documentos.' },
-        { title: 'PC Remote', tech: 'Flutter · Python', text: 'App móvil con inicio de sesión y pantalla de control para manejar tu PC a distancia, junto a un agente en Python que ejecuta las acciones en el equipo.' },
-        { title: 'LimpiadorPC', tech: 'Python · Tkinter', text: 'App de escritorio para Windows que limpia archivos basura, mueve carpetas pesadas a otro disco mediante junctions y audita rutas en proyectos. Se distribuye como .exe.' },
+        { title: 'PC Mote', img: '/games/pcmote.png', tech: 'Flutter · Python · PHP', text: 'Control remoto de PCs Windows desde el celular: app móvil con inicio de sesión, lista de equipos en línea y comandos (apagar, reiniciar), junto a un agente en Python con bandeja del sistema que reporta el estado del equipo y ejecuta las acciones.' },
+        { title: 'CleanMaster PC', img: '/games/cleanmaster.png', tech: 'Python · Tkinter', text: 'Limpieza inteligente para Windows: app de escritorio que limpia archivos basura, mueve carpetas pesadas a otro disco mediante junctions y audita rutas en proyectos. Se distribuye como .exe.' },
       ]},
       { id: 'agendas', label: 'Agendas', items: [
         { title: 'Sistema de citas médicas', tech: 'Next.js · Supabase · Tailwind', text: 'Plataforma de agenda para clínicas con varias sedes: recepción con la tabla del día, calendario, registro de pacientes y médicos, especialidades y ajustes. Con roles (administrador y personal), gestión de usuarios y cuatro temas visuales (claro, oscuro, sunset y aurora).' },
