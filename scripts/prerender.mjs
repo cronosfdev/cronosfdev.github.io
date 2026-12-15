@@ -28,6 +28,14 @@ const page = (r, html) => {
   out = must(out, /<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`)
   out = must(out, /<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${esc(r.title)}" />`)
   out = must(out, /<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${esc(r.description)}" />`)
+  if (r.lang === 'en') {
+    out = out.replace('<html lang="es">', '<html lang="en">').replace('content="es_PE"', 'content="en_US"')
+  }
+  if (r.alt) {
+    const es = r.lang === 'es' ? r.path : r.alt
+    const en = r.lang === 'en' ? r.path : r.alt
+    out = out.replace('</head>', `    <link rel="alternate" hreflang="es" href="${SITE}${es}" />\n    <link rel="alternate" hreflang="en" href="${SITE}${en}" />\n    <link rel="alternate" hreflang="x-default" href="${SITE}${es}" />\n  </head>`)
+  }
   return must(out, '<div id="root"></div>', `<div id="root">${html}</div>`)
 }
 

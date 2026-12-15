@@ -366,3 +366,9 @@ h1.eyebrow { font-family: 'Inter', sans-serif; font-weight: 500; line-height: 1.
 .site-card { width: calc((100% - 56px) / 3); }
 @media (max-width: 1000px) { .site-card { width: calc((100% - 28px) / 2); } }
 @media (max-width: 640px) { .site-card { width: 100%; } }
+
+/* Selector de idioma ES | EN */
+.lang { display: inline-flex; border: 1px solid rgba(148, 163, 184, .28); border-radius: 999px; padding: 2px; gap: 2px; }
+.lang a { padding: 4px 11px; border-radius: 999px; font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--muted); transition: background .2s, color .2s; }
+.lang a:hover { color: #fff; }
+.lang a.on { background: linear-gradient(135deg, #22d3ee, #7c3aed); color: #fff; }

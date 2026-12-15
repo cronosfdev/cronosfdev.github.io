@@ -1,4 +1,6 @@
 import { PROJECTS } from './data.js'
+import * as EN from './en.js'
+import { localize } from './paths.js'
 
 export const SITE = 'https://cronosfdev.github.io'
 export const BRAND = 'CRONOSF DEV'
@@ -92,7 +94,7 @@ const subs = PROJECTS.flatMap((g) => g.subs.map((s) => ({ ...s, group: g })))
 export const projectSubs = () => subs.filter((s) => s.items.length > 0)
 export const findSub = (id) => subs.find((s) => s.id === id)
 
-export const getRoutes = () => [
+const esRoutes = () => [
   { path: '/', kind: 'home', title: HOME_TITLE, description: HOME_DESC, keywords: KEYWORDS, priority: '1.0' },
   { path: '/bio/', kind: 'bio', title: 'Flavio Vásquez Rojas — CEO de CRONOSF DEV | Desarrollador y analista cloud AWS', description: 'Flavio Vásquez Rojas, CEO de CRONOSF DEV: desarrollador full stack y analista cloud con conocimientos en arquitectura AWS. Trayectoria, tecnologías, certificaciones y proyectos en Lima, Perú.', keywords: 'Flavio Vásquez Rojas, CEO CRONOSF DEV, desarrollador full stack Lima, analista cloud AWS, arquitectura cloud AWS, desarrollador web, desarrollador de apps móviles', priority: '0.8' },
   ...SERVICE_PAGES.map((p) => ({ path: `/${p.slug}/`, kind: 'service', page: p, title: p.title, description: p.description, keywords: p.keywords, priority: '0.9' })),
@@ -104,6 +106,29 @@ export const getRoutes = () => [
     priority: '0.7',
   })),
 ]
+
+const enRoute = (r) => {
+  const base = { ...r, lang: 'en', path: localize(r.path, 'en'), alt: r.path }
+  if (r.kind === 'home') return { ...base, title: EN.HOME_TITLE, description: EN.HOME_DESC, keywords: EN.KEYWORDS }
+  if (r.kind === 'bio') return { ...base, ...EN.BIO_SEO }
+  if (r.kind === 'service') { const e = EN.SERVICE_PAGES[r.page.slug]; return { ...base, title: e.title, description: e.description, keywords: e.keywords } }
+  const e = EN.SUBS[r.sub]
+  const grp = EN.GROUPS[findSub(r.sub).group.id]
+  return {
+    ...base,
+    title: `${e.label} projects (${grp.toLowerCase()}) | ${BRAND}`,
+    description: `${e.label} projects developed by ${BRAND} in Lima, Peru: ${e.items.slice(0, 3).map((i) => i.title.split(' — ')[0]).join(', ')}. Custom ${grp.toLowerCase()} development.`,
+    keywords: `${e.label} projects, custom development, ${EN.KEYWORDS.split(', ').slice(0, 3).join(', ')}`,
+  }
+}
+
+let routesCache
+export const getRoutes = () => {
+  if (routesCache) return routesCache
+  const es = esRoutes().map((r) => ({ ...r, lang: 'es', alt: localize(r.path, 'en') }))
+  routesCache = [...es, ...es.map((r) => enRoute({ ...r, alt: undefined }))]
+  return routesCache
+}
 
 export const matchRoute = (pathname) => {
   const p = (pathname.endsWith('/') ? pathname : pathname + '/')

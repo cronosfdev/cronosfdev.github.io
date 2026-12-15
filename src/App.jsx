@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
 import GameCanvas from './GameCanvas.jsx'
 import Art from './Art.jsx'
-import { CONTACT, SERVICES, SCOPE, GAMES, STACK, PROJECTS, SOCIALS, PORTFOLIO } from './data.js'
-import { BIO } from './bio.js'
-import { FAQ, SERVICE_PAGES, SERVICE_LINKS, matchRoute, findSub } from './seo.js'
+import { CONTACT, STACK, SOCIALS, PROJECTS } from './data.js'
+import { SERVICE_LINKS, matchRoute } from './seo.js'
+import { LangCtx, useData, useHref, getData } from './i18n.js'
 
 const PATHS = {
   web: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></>,
@@ -128,10 +128,11 @@ function Faq({ items }) {
 }
 
 function ContactSection() {
+  const { UI } = useData()
   const [form, setForm] = useState({ nombre: '', email: '', mensaje: '' })
   const send = (e) => {
     e.preventDefault()
-    const subject = encodeURIComponent(`Consulta web — ${form.nombre}`)
+    const subject = encodeURIComponent(`${UI.subject} — ${form.nombre}`)
     const body = encodeURIComponent(`${form.mensaje}\n\n— ${form.nombre} (${form.email})`)
     window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`
   }
@@ -140,9 +141,9 @@ function ContactSection() {
     <section id="contacto" className="section">
       <div className="container contact">
         <div>
-          <p className="eyebrow">Hablemos</p>
-          <h2>Cuéntanos tu idea</h2>
-          <p className="lead">Escríbenos y te respondemos con una propuesta para tu app, sitio web o sistema a medida.</p>
+          <p className="eyebrow">{UI.cEyebrow}</p>
+          <h2>{UI.cH2}</h2>
+          <p className="lead">{UI.cLead}</p>
           <ul className="info">
             <li><Icon name="mail" /><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
             <li><Icon name="phone" /><a href={CONTACT.whatsapp} target="_blank" rel="noreferrer">{CONTACT.phoneDisplay} (WhatsApp)</a></li>
@@ -150,17 +151,19 @@ function ContactSection() {
           </ul>
         </div>
         <form className="card form" onSubmit={send}>
-          <label>Nombre<input required value={form.nombre} onChange={change('nombre')} placeholder="Tu nombre" /></label>
-          <label>Correo<input required type="email" value={form.email} onChange={change('email')} placeholder="tu@correo.com" /></label>
-          <label>Mensaje<textarea required rows="5" value={form.mensaje} onChange={change('mensaje')} placeholder="¿Qué necesitas construir?" /></label>
-          <button className="btn btn-grad" type="submit">Enviar mensaje</button>
+          <label>{UI.name}<input required value={form.nombre} onChange={change('nombre')} placeholder={UI.namePh} /></label>
+          <label>{UI.email}<input required type="email" value={form.email} onChange={change('email')} placeholder={UI.emailPh} /></label>
+          <label>{UI.msg}<textarea required rows="5" value={form.mensaje} onChange={change('mensaje')} placeholder={UI.msgPh} /></label>
+          <button className="btn btn-grad" type="submit">{UI.send}</button>
         </form>
       </div>
     </section>
   )
 }
 
-function Layout({ onPick, children }) {
+function Layout({ onPick, alt, children }) {
+  const { UI, PROJECTS, SERVICE_PAGES, lang } = useData()
+  const h = useHref()
   const [open, setOpen] = useState(false)
   const [menu, setMenu] = useState(false)
   const [showTop, setShowTop] = useState(false)
@@ -173,7 +176,7 @@ function Layout({ onPick, children }) {
     document.addEventListener('click', close)
     return () => { window.removeEventListener('scroll', on); document.removeEventListener('click', close) }
   }, [])
-  const subHref = (x) => (hasItems(x) ? `/proyectos/${x.id}/` : '/#proyectos')
+  const subHref = (x) => (hasItems(x) ? h(`/proyectos/${x.id}/`) : h('/#proyectos'))
   const subClick = (x) => (e) => { setMenu(false); setOpen(false); if (onPick) { e.preventDefault(); onPick(x.id) } }
   const close = () => setOpen(false)
 
@@ -181,15 +184,15 @@ function Layout({ onPick, children }) {
     <>
       <header className="nav">
         <div className="container nav-inner">
-          <a href="/" className="brand" aria-label="CRONOSF DEV">
+          <a href={h('/')} className="brand" aria-label="CRONOSF DEV">
             <img src="/logos/logo_cronosf_test1.jpg" alt="" width="40" height="40" />
             <span className="brand-text"><b>CRONOS<i>F</i></b><small>DEV</small></span>
           </a>
           <nav className={`links ${open ? 'open' : ''}`}>
-            <a href="/" onClick={close}>Inicio</a>
-            <a href="/#servicios" onClick={close}>Servicios</a>
+            <a href={h('/')} onClick={close}>{UI.home}</a>
+            <a href={h('/#servicios')} onClick={close}>{UI.services}</a>
             <div className={`dd ${menu ? 'show' : ''}`} ref={navRef} onMouseEnter={() => setMenu(true)} onMouseLeave={() => setMenu(false)}>
-              <button type="button" className="dd-btn" aria-expanded={menu} onClick={() => setMenu(!menu)}>Proyectos <span aria-hidden>▾</span></button>
+              <button type="button" className="dd-btn" aria-expanded={menu} onClick={() => setMenu(!menu)}>{UI.projects} <span aria-hidden>▾</span></button>
               <div className="dd-panel">
                 {PROJECTS.map((g) => (
                   <div className="dd-col" key={g.id}>
@@ -199,11 +202,15 @@ function Layout({ onPick, children }) {
                 ))}
               </div>
             </div>
-            <a href="/bio/" onClick={close}>BIO</a>
-            <a href="/#contacto" onClick={close}>Contacto</a>
-            <a href="/#contacto" className="btn btn-grad small" onClick={close}>Contáctanos</a>
+            <a href={h('/bio/')} onClick={close}>{UI.bio}</a>
+            <a href={h('/#contacto')} onClick={close}>{UI.contact}</a>
+            <div className="lang" role="group" aria-label={UI.langLabel}>
+              <a href={lang === 'es' ? '/' : alt?.es || '/'} hrefLang="es" lang="es" className={lang === 'es' ? 'on' : ''} aria-current={lang === 'es' ? 'true' : undefined} onClick={close}>ES</a>
+              <a href={lang === 'en' ? '/en/' : alt?.en || '/en/'} hrefLang="en" lang="en" className={lang === 'en' ? 'on' : ''} aria-current={lang === 'en' ? 'true' : undefined} onClick={close}>EN</a>
+            </div>
+            <a href={h('/#contacto')} className="btn btn-grad small" onClick={close}>{UI.contactUs}</a>
           </nav>
-          <button className="burger" aria-label="Menú" onClick={() => setOpen(!open)}><span /><span /><span /></button>
+          <button className="burger" aria-label={UI.menu} onClick={() => setOpen(!open)}><span /><span /><span /></button>
         </div>
       </header>
 
@@ -217,8 +224,8 @@ function Layout({ onPick, children }) {
                 <img src="/logos/logo_cronosf_test1.jpg" alt="" width="32" height="32" />
                 <span className="brand-text"><b>CRONOS<i>F</i></b><small>DEV</small></span>
               </div>
-              <p className="foot-text">Desarrollador web y de apps móviles en Lima, Perú. Desarrollo y soluciones a medida.</p>
-              <a className="more" href="/bio/">Conoce al CEO → BIO</a>
+              <p className="foot-text">{UI.tagline}</p>
+              <a className="more" href={h('/bio/')}>{UI.meetCeo}</a>
               <div className="socials">
                 {SOCIALS.map((s) => (
                   <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer me" aria-label={s.label} title={s.label} className={`social ${s.id}`}>
@@ -227,28 +234,28 @@ function Layout({ onPick, children }) {
                 ))}
               </div>
             </div>
-            <nav aria-label="Servicios">
-              <strong>Servicios</strong>
-              {SERVICE_PAGES.map((p, i) => <a key={p.slug} href={SERVICE_LINKS[i]}>{p.crumb}</a>)}
+            <nav aria-label={UI.services}>
+              <strong>{UI.services}</strong>
+              {SERVICE_PAGES.map((p, i) => <a key={p.slug} href={h(SERVICE_LINKS[i])}>{p.crumb}</a>)}
             </nav>
             {chunk(PROJECTS.flatMap((g) => g.subs).filter(hasItems), 4).map((col, i) => (
-              <nav key={i} aria-label={i === 0 ? 'Proyectos' : `Proyectos ${i + 1}`}>
-                <strong aria-hidden={i > 0 ? 'true' : undefined}>{i === 0 ? 'Proyectos' : '\u00a0'}</strong>
-                {col.map((x) => <a key={x.id} href={`/proyectos/${x.id}/`}>{x.label}</a>)}
+              <nav key={i} aria-label={i === 0 ? UI.projects : `${UI.projects} ${i + 1}`}>
+                <strong aria-hidden={i > 0 ? 'true' : undefined}>{i === 0 ? UI.projects : '\u00a0'}</strong>
+                {col.map((x) => <a key={x.id} href={h(`/proyectos/${x.id}/`)}>{x.label}</a>)}
               </nav>
             ))}
           </div>
           <div className="foot-inner">
             <span>Web · Apps · Solutions</span>
-            <span>© {new Date().getFullYear()} CRONOSF DEV · Lima, Perú</span>
+            <span>© {new Date().getFullYear()} CRONOSF DEV · {UI.footLoc}</span>
           </div>
         </div>
       </footer>
 
-      <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className={`wa-fab ${showTop ? 'up' : ''}`} aria-label="Escríbenos por WhatsApp" title="Escríbenos por WhatsApp">
+      <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className={`wa-fab ${showTop ? 'up' : ''}`} aria-label={UI.waLabel} title={UI.waLabel}>
         <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={WA_PATH} /></svg>
       </a>
-      <button type="button" className={`to-top ${showTop ? 'show' : ''}`} aria-label="Volver arriba" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+      <button type="button" className={`to-top ${showTop ? 'show' : ''}`} aria-label={UI.topLabel} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
         <Icon name="arrowup" size={22} />
       </button>
     </>
@@ -256,6 +263,8 @@ function Layout({ onPick, children }) {
 }
 
 function Home({ sel, setSel }) {
+  const { UI, SERVICES, SCOPE, GAMES, PORTFOLIO, FAQ, PROJECTS } = useData()
+  const h = useHref()
   const group = PROJECTS.find((g) => g.subs.some((x) => x.id === sel))
   const current = group.subs.find((x) => x.id === sel)
   return (
@@ -263,23 +272,22 @@ function Home({ sel, setSel }) {
       <section id="inicio" className="hero">
         <div className="container hero-grid">
           <div>
-            <h1 className="eyebrow">Desarrollador web · Apps móviles · Software a medida en Lima, Perú</h1>
+            <h1 className="eyebrow">{UI.h1}</h1>
             <div className="slogan">
-              Ideas en código,<br />
-              <span className="grad-text">soluciones reales.</span>
+              {UI.slogan1}<br />
+              <span className="grad-text">{UI.slogan2}</span>
             </div>
             <p className="lead">
-              Somos desarrolladores web y de aplicaciones móviles con más de <b>15 años de experiencia</b>. Ofrecemos
-              desarrollo a medida y soluciones a medida: sitios web, apps para Android e iOS y sistemas para tu negocio, desde Lima, Perú.
+              {UI.leadA}<b>{UI.leadB}</b>{UI.leadC}
             </p>
             <div className="cta">
-              <a href="/#proyectos" className="btn btn-grad">Ver proyectos</a>
-              <a href="/#contacto" className="btn btn-outline">Contáctanos</a>
+              <a href={h('/#proyectos')} className="btn btn-grad">{UI.viewProjects}</a>
+              <a href={h('/#contacto')} className="btn btn-outline">{UI.contactUs}</a>
             </div>
           </div>
           <div className="hero-visual">
             <div className="glow" />
-            <img src="/logos/banner-cronosf-dev.jpg" alt="CRONOSF DEV — desarrollador web y de apps móviles" />
+            <img src="/logos/banner-cronosf-dev.jpg" alt={UI.heroAlt} />
             <ul className="chips">{STACK.map((s) => <li key={s}>{s}</li>)}</ul>
           </div>
         </div>
@@ -287,19 +295,19 @@ function Home({ sel, setSel }) {
           <div className="stat">
             <div className="stat-icon"><Icon name="clock" size={24} /></div>
             <div className="stat-num"><Counter to={15} prefix="+" /></div>
-            <b>años de experiencia</b>
-            <span>desarrollando software profesional</span>
+            <b>{UI.yrs}</b>
+            <span>{UI.yrsSub}</span>
           </div>
           <div className="stat">
             <div className="stat-icon"><Icon name="folder" size={24} /></div>
             <div className="stat-num"><Counter to={TOTAL_PROJECTS} prefix="+" /></div>
-            <b>proyectos en portafolio</b>
-            <span>web, móviles, juegos y sistemas</span>
+            <b>{UI.proj}</b>
+            <span>{UI.projSub}</span>
           </div>
           <div className="stat">
             <div className="stat-icon"><Icon name="devices" size={24} /></div>
             <div className="stat-num"><Counter to={6} /></div>
-            <b>plataformas</b>
+            <b>{UI.plat}</b>
             <span>Web · Android · iOS · Windows · Linux · Mac</span>
           </div>
         </div>
@@ -307,21 +315,21 @@ function Home({ sel, setSel }) {
 
       <section id="servicios" className="section">
         <div className="container">
-          <p className="eyebrow">Tu proyecto, nuestra tecnología</p>
-          <h2>Servicios de desarrollo web, apps y software a medida</h2>
+          <p className="eyebrow">{UI.svcEyebrow}</p>
+          <h2>{UI.svcH2}</h2>
           <div className="grid4">
             {SERVICES.map((s, i) => (
               <article className="card" key={s.title}>
                 <div className="icon"><Icon name={s.icon} /></div>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
-                <a className="more" href={SERVICE_LINKS[i]}>Ver más →</a>
+                <a className="more" href={h(SERVICE_LINKS[i])}>{UI.more}</a>
               </article>
             ))}
           </div>
           <div className="sub-head">
-            <p className="eyebrow">Todo en un solo equipo</p>
-            <h3 className="sub">Soluciones a tu alcance</h3>
+            <p className="eyebrow">{UI.scopeEyebrow}</p>
+            <h3 className="sub">{UI.scopeH}</h3>
           </div>
           <div className="scope">
             {SCOPE.map((s) => (
@@ -336,8 +344,8 @@ function Home({ sel, setSel }) {
 
       <section id="proyectos" className="section alt">
         <div className="container">
-          <p className="eyebrow">Experiencia comprobada</p>
-          <h2>Proyectos</h2>
+          <p className="eyebrow">{UI.prjEyebrow}</p>
+          <h2>{UI.prjH2}</h2>
           <div className="ptabs">
             {PROJECTS.map((g) => (
               <div key={g.id} className="pgroup">
@@ -350,8 +358,8 @@ function Home({ sel, setSel }) {
           </div>
           <h3 className="path">
             <Icon name={SUB_ICON[sel]} size={20} /> {group.label} <i>/</i> {current.label}{' '}
-            <em>{current.items.length} {current.items.length === 1 ? 'proyecto' : 'proyectos'}</em>
-            {hasItems(current) && <a className="more" href={`/proyectos/${current.id}/`}>Ver página →</a>}
+            <em>{current.items.length} {current.items.length === 1 ? UI.one : UI.many}</em>
+            {hasItems(current) && <a className="more" href={h(`/proyectos/${current.id}/`)}>{UI.viewPage}</a>}
           </h3>
           {hasItems(current) ? (
             <div className="grid3">
@@ -359,16 +367,16 @@ function Home({ sel, setSel }) {
             </div>
           ) : (
             <div className="card empty">
-              <h3>Próximamente en esta categoría</h3>
-              <p>Estamos preparando esta galería. Si buscas una solución de {current.label}, <a href="/#contacto">cuéntanos tu caso</a>.</p>
+              <h3>{UI.soonH}</h3>
+              <p>{UI.soonA(current.label)}<a href={h('/#contacto')}>{UI.soonB}</a>.</p>
             </div>
           )}
 
           <div className="games">
             <div>
-              <p className="eyebrow">Level up</p>
-              <h2>Juegos</h2>
-              <p className="lead narrow">También desarrollamos videojuegos multijugador, de cartas y 2D, construidos con apoyo de IA para llegar más rápido al siguiente nivel.</p>
+              <p className="eyebrow">{UI.gEyebrow}</p>
+              <h2>{UI.gH2}</h2>
+              <p className="lead narrow">{UI.gLead}</p>
               <div className="game-list">
                 {GAMES.map((g, i) => (
                   <article className="game-item" key={g.title}>
@@ -381,7 +389,7 @@ function Home({ sel, setSel }) {
             <div className="console">
               <div className="console-bar"><i /><i /><i /><span>CRONOSF_RUNNER.exe</span></div>
               <GameCanvas />
-              <div className="console-foot">▶ demo 2D · hecho con canvas</div>
+              <div className="console-foot">{UI.demoFoot}</div>
             </div>
           </div>
         </div>
@@ -389,26 +397,26 @@ function Home({ sel, setSel }) {
 
       <section id="portfolio-webs" className="section">
         <div className="container">
-          <p className="eyebrow">Sitios que hemos diseñado</p>
+          <p className="eyebrow">{UI.pwEyebrow}</p>
           <h2>PORTFOLIO WEBS</h2>
-          <p className="lead narrow">Sitios web reales y en línea, diseñados para verse bien tanto en computadora como en celular.</p>
+          <p className="lead narrow">{UI.pwLead}</p>
           <div className="portfolio">
             {PORTFOLIO.map((w) => (
               <article className="site-card" key={w.id}>
-                <a className="devices" href={w.url} target="_blank" rel="noopener noreferrer" aria-label={`Visitar ${w.name}`}>
+                <a className="devices" href={w.url} target="_blank" rel="noopener noreferrer" aria-label={`${UI.visit} ${w.name}`}>
                   <div className="browser">
                     <div className="browser-bar"><i /><i /><i /><span>{w.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span></div>
-                    <img src={`/portfolio/${w.id}-desktop.jpg`} alt={`${w.name} en computadora`} loading="lazy" width="960" height="600" />
+                    <img src={`/portfolio/${w.id}-desktop.jpg`} alt={`${w.name} ${UI.onDesktop}`} loading="lazy" width="960" height="600" />
                   </div>
                   <div className="phone">
-                    <img src={`/portfolio/${w.id}-mobile.jpg`} alt={`${w.name} en celular`} loading="lazy" width="390" height="844" />
+                    <img src={`/portfolio/${w.id}-mobile.jpg`} alt={`${w.name} ${UI.onMobile}`} loading="lazy" width="390" height="844" />
                   </div>
                   <span className="shine" />
                 </a>
                 <h3>{w.name}</h3>
                 <p>{w.text}</p>
                 <div className="chips-sm">{w.tags.map((t) => <span key={t}>{t}</span>)}</div>
-                <a className="more" href={w.url} target="_blank" rel="noopener noreferrer">Visitar sitio ↗</a>
+                <a className="more" href={w.url} target="_blank" rel="noopener noreferrer">{UI.visitSite}</a>
               </article>
             ))}
           </div>
@@ -417,8 +425,8 @@ function Home({ sel, setSel }) {
 
       <section id="faq" className="section alt">
         <div className="container">
-          <p className="eyebrow">Resolvemos tus dudas</p>
-          <h2>Preguntas frecuentes</h2>
+          <p className="eyebrow">{UI.faqEyebrow}</p>
+          <h2>{UI.faqH2}</h2>
           <Faq items={FAQ} />
         </div>
       </section>
@@ -430,7 +438,7 @@ function Home({ sel, setSel }) {
 
 function Crumbs({ items }) {
   return (
-    <nav className="crumbs" aria-label="Migas de pan">
+    <nav className="crumbs" aria-label={useData().UI.crumbs}>
       {items.map(([label, href], i) => (
         <span key={label}>{href ? <a href={href}>{label}</a> : <b>{label}</b>}{i < items.length - 1 && ' / '}</span>
       ))}
@@ -439,24 +447,26 @@ function Crumbs({ items }) {
 }
 
 function ServicePage({ page }) {
+  const { UI, FAQ, findSub } = useData()
+  const h = useHref()
   const relatedSubs = page.related.map(findSub).filter(Boolean).filter(hasItems)
   return (
     <>
       <section className="page-hero">
         <div className="container">
-          <Crumbs items={[['Inicio', '/'], ['Servicios', '/#servicios'], [page.crumb]]} />
+          <Crumbs items={[[UI.home, h('/')], [UI.services, h('/#servicios')], [page.crumb]]} />
           <p className="eyebrow">{page.eyebrow}</p>
           <h1 className="page-title">{page.h1}</h1>
           {page.intro.map((t) => <p className="lead wide" key={t}>{t}</p>)}
           <div className="cta">
-            <a href="#contacto" className="btn btn-grad">Cotiza tu proyecto</a>
-            <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" className="btn btn-outline">Escríbenos por WhatsApp</a>
+            <a href="#contacto" className="btn btn-grad">{UI.quote}</a>
+            <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" className="btn btn-outline">{UI.waBtn}</a>
           </div>
         </div>
       </section>
       <section className="section alt">
         <div className="container">
-          <h2>Qué incluye</h2>
+          <h2>{UI.includes}</h2>
           <div className="grid3">
             {page.points.map((p) => (
               <article className="card" key={p.t}>
@@ -471,13 +481,13 @@ function ServicePage({ page }) {
       {relatedSubs.length > 0 && (
         <section className="section">
           <div className="container">
-            <h2>Proyectos relacionados</h2>
+            <h2>{UI.related}</h2>
             <div className="related">
               {relatedSubs.map((x) => (
-                <a key={x.id} className="rel-card" href={`/proyectos/${x.id}/`}>
+                <a key={x.id} className="rel-card" href={h(`/proyectos/${x.id}/`)}>
                   <Icon name={SUB_ICON[x.id]} size={22} />
                   <b>{x.label}</b>
-                  <span>{x.items.length} {x.items.length === 1 ? 'proyecto' : 'proyectos'}</span>
+                  <span>{x.items.length} {x.items.length === 1 ? UI.one : UI.many}</span>
                 </a>
               ))}
             </div>
@@ -486,7 +496,7 @@ function ServicePage({ page }) {
       )}
       <section className="section alt">
         <div className="container">
-          <h2>Preguntas frecuentes</h2>
+          <h2>{UI.faqH2}</h2>
           <Faq items={FAQ} />
         </div>
       </section>
@@ -497,22 +507,21 @@ function ServicePage({ page }) {
 }
 
 function ProjectsPage({ subId }) {
+  const { UI, PROJECTS, findSub } = useData()
+  const h = useHref()
   const sub = findSub(subId)
   const group = PROJECTS.find((g) => g.subs.some((x) => x.id === subId))
   return (
     <>
       <section className="page-hero">
         <div className="container">
-          <Crumbs items={[['Inicio', '/'], ['Proyectos', '/#proyectos'], [`${sub.label}`]]} />
+          <Crumbs items={[[UI.home, h('/')], [UI.projects, h('/#proyectos')], [`${sub.label}`]]} />
           <p className="eyebrow">{group.label}</p>
-          <h1 className="page-title">Proyectos de {sub.label}</h1>
-          <p className="lead wide">
-            Estos son proyectos de {sub.label.toLowerCase()} ({group.label.toLowerCase()}) desarrollados por CRONOSF DEV, desarrolladores web y de apps móviles en Lima, Perú.
-            Cada uno se hizo a medida, con tecnología moderna y pensando en el negocio de nuestro cliente.
-          </p>
+          <h1 className="page-title">{UI.projTitle(sub.label)}</h1>
+          <p className="lead wide">{UI.projLead(sub.label, group.label)}</p>
           <div className="ptabs plain">
             {PROJECTS.flatMap((g) => g.subs).filter(hasItems).map((x) => (
-              <a key={x.id} className={`pill ${x.id === subId ? 'on' : ''}`} href={`/proyectos/${x.id}/`}><Icon name={SUB_ICON[x.id]} size={15} /> {x.label}</a>
+              <a key={x.id} className={`pill ${x.id === subId ? 'on' : ''}`} href={h(`/proyectos/${x.id}/`)}><Icon name={SUB_ICON[x.id]} size={15} /> {x.label}</a>
             ))}
           </div>
         </div>
@@ -523,8 +532,8 @@ function ProjectsPage({ subId }) {
             {sub.items.map((it, i) => <ProjectCard key={it.title} it={it} i={i} icon={SUB_ICON[sub.id]} />)}
           </div>
           <div className="cta center">
-            <a href="#contacto" className="btn btn-grad">¿Necesitas algo similar? Cotiza</a>
-            <a href="/" className="btn btn-outline">Volver al inicio</a>
+            <a href="#contacto" className="btn btn-grad">{UI.similar}</a>
+            <a href={h('/')} className="btn btn-outline">{UI.back}</a>
           </div>
         </div>
       </section>
@@ -534,12 +543,14 @@ function ProjectsPage({ subId }) {
 }
 
 function BioPage() {
+  const { UI, BIO, findSub } = useData()
+  const h = useHref()
   const initials = BIO.name.split(' ').filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]).join('')
   const stats = [
-    { icon: 'clock', to: 15, prefix: '+', label: 'años de experiencia', sub: 'en sistemas y desarrollo' },
-    { icon: 'folder', to: TOTAL_PROJECTS, prefix: '+', label: 'proyectos en portafolio', sub: 'web, apps, juegos y sistemas' },
-    { icon: 'briefcase', to: BIO.career.length, prefix: '+', label: 'empresas y organizaciones', sub: 'donde he trabajado' },
-    { icon: 'devices', to: 6, label: 'plataformas', sub: 'Web · Android · iOS · Windows · Linux · Mac' },
+    { icon: 'clock', to: 15, prefix: '+', label: UI.bYrs, sub: UI.bYrsSub },
+    { icon: 'folder', to: TOTAL_PROJECTS, prefix: '+', label: UI.bProj, sub: UI.bProjSub },
+    { icon: 'briefcase', to: BIO.career.length, prefix: '+', label: UI.bOrg, sub: UI.bOrgSub },
+    { icon: 'devices', to: 6, label: UI.plat, sub: 'Web · Android · iOS · Windows · Linux · Mac' },
   ]
   const featured = BIO.featured.map(findSub).filter(Boolean).filter(hasItems)
   return (
@@ -552,7 +563,7 @@ function BioPage() {
             <p className="bio-headline">{BIO.headline}</p>
             <p className="lead">{BIO.about[0]}</p>
             <div className="cta">
-              <a href="/#contacto" className="btn btn-grad">Hablemos de tu proyecto</a>
+              <a href={h('/#contacto')} className="btn btn-grad">{UI.bTalk}</a>
               <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-outline">WhatsApp</a>
             </div>
             <div className="socials bio-socials">
@@ -588,8 +599,8 @@ function BioPage() {
       <section className="section" id="sobre-mi">
         <div className="container about-grid">
           <div>
-            <p className="eyebrow">Sobre mí</p>
-            <h2>Código, nube e ideas que funcionan</h2>
+            <p className="eyebrow">{UI.aboutEyebrow}</p>
+            <h2>{UI.aboutH2}</h2>
           </div>
           <div>
             {BIO.about.slice(1).map((t) => <p className="lead wide" key={t}>{t}</p>)}
@@ -602,8 +613,8 @@ function BioPage() {
 
       <section className="section alt" id="especialidades">
         <div className="container">
-          <p className="eyebrow">Especialidades</p>
-          <h2>Lo que hago</h2>
+          <p className="eyebrow">{UI.expEyebrow}</p>
+          <h2>{UI.expH2}</h2>
           <div className="grid4 expert">
             {BIO.expertise.map((e, i) => (
               <article className="card beam" key={e.title}>
@@ -619,8 +630,8 @@ function BioPage() {
 
       <section className="section" id="trayectoria">
         <div className="container">
-          <p className="eyebrow">Trayectoria profesional</p>
-          <h2>Más de 15 años construyendo sistemas</h2>
+          <p className="eyebrow">{UI.carEyebrow}</p>
+          <h2>{UI.carH2}</h2>
           <ol className="timeline">
             {BIO.career.map((c) => (
               <li key={c.period + c.org} className={c.now ? 'now' : ''}>
@@ -639,8 +650,8 @@ function BioPage() {
 
       <section className="section alt" id="videojuegos">
         <div className="container">
-          <p className="eyebrow">Línea de tiempo</p>
-          <h2>Mi historia con los videojuegos</h2>
+          <p className="eyebrow">{UI.gamEyebrow}</p>
+          <h2>{UI.gamH2}</h2>
           <ol className="timeline violet">
             {BIO.games.map((g) => (
               <li key={g.title}>
@@ -649,8 +660,8 @@ function BioPage() {
                   <span className="tl-period">{g.period}</span>
                   <h3>{g.title}</h3>
                   <p>{g.text}</p>
-                  {g.href && <a className="more" href={g.href} target="_blank" rel="noopener noreferrer">Ver canal →</a>}
-                  {g.link && <a className="more" href={g.link[0]}>{g.link[1]} →</a>}
+                  {g.href && <a className="more" href={g.href} target="_blank" rel="noopener noreferrer">{UI.viewChannel}</a>}
+                  {g.link && <a className="more" href={h(g.link[0])}>{g.link[1]} →</a>}
                 </div>
               </li>
             ))}
@@ -660,8 +671,8 @@ function BioPage() {
 
       <section className="section" id="formacion">
         <div className="container">
-          <p className="eyebrow">Formación</p>
-          <h2>Certificaciones y educación</h2>
+          <p className="eyebrow">{UI.eduEyebrow}</p>
+          <h2>{UI.eduH2}</h2>
           <div className="grid3">
             {BIO.education.map((e) => (
               <article className="card edu" key={e.title}>
@@ -677,14 +688,14 @@ function BioPage() {
 
       <section className="section alt" id="proyectos-destacados">
         <div className="container">
-          <p className="eyebrow">Portafolio</p>
-          <h2>Proyectos destacados</h2>
+          <p className="eyebrow">{UI.featEyebrow}</p>
+          <h2>{UI.featH2}</h2>
           <div className="related">
             {featured.map((x) => (
-              <a key={x.id} className="rel-card" href={`/proyectos/${x.id}/`}>
+              <a key={x.id} className="rel-card" href={h(`/proyectos/${x.id}/`)}>
                 <Icon name={SUB_ICON[x.id]} size={22} />
                 <b>{x.label}</b>
-                <span>{x.items.length} {x.items.length === 1 ? 'proyecto' : 'proyectos'}</span>
+                <span>{x.items.length} {x.items.length === 1 ? UI.one : UI.many}</span>
               </a>
             ))}
           </div>
@@ -693,12 +704,12 @@ function BioPage() {
 
       <ContactSection />
       {ldJson({
-        '@context': 'https://schema.org', '@type': 'Person', name: BIO.name, jobTitle: 'CEO y fundador de CRONOSF DEV', description: BIO.headline,
-        url: 'https://cronosfdev.github.io/bio/', worksFor: { '@type': 'Organization', name: 'CRONOSF DEV', url: 'https://cronosfdev.github.io/' },
+        '@context': 'https://schema.org', '@type': 'Person', name: BIO.name, jobTitle: UI.jobTitle, description: BIO.headline,
+        url: `https://cronosfdev.github.io${h('/bio/')}`, worksFor: { '@type': 'Organization', name: 'CRONOSF DEV', url: 'https://cronosfdev.github.io/' },
         address: { '@type': 'PostalAddress', addressLocality: 'Lima', addressCountry: 'PE' },
         sameAs: SOCIALS.filter((s) => s.id !== 'discord').map((s) => s.url),
-        knowsAbout: ['AWS', 'Arquitectura cloud', 'Desarrollo web', 'Apps móviles', 'Flutter', 'Python', 'PHP', 'Software a medida'],
-        alumniOf: { '@type': 'EducationalOrganization', name: 'INSTTEL — Instituto Tecnológico de Lima' },
+        knowsAbout: UI.knows,
+        alumniOf: { '@type': 'EducationalOrganization', name: UI.alumni },
       })}
     </>
   )
@@ -706,14 +717,18 @@ function BioPage() {
 
 export default function App({ path = '/' }) {
   const route = matchRoute(path)
+  const lang = route.lang || 'es'
   const [sel, setSel] = useState(route.sub || 'ecommerce')
   const pick = (id) => { setSel(id); document.getElementById('proyectos')?.scrollIntoView({ behavior: 'smooth' }) }
+  const page = route.kind === 'service' ? getData(lang).SERVICE_PAGES.find((x) => x.slug === route.page.slug) : null
   return (
-    <Layout onPick={route.kind === 'home' ? pick : null}>
-      {route.kind === 'service' && <ServicePage page={route.page} />}
-      {route.kind === 'project' && <ProjectsPage subId={route.sub} />}
-      {route.kind === 'bio' && <BioPage />}
-      {route.kind === 'home' && <Home sel={sel} setSel={setSel} />}
-    </Layout>
+    <LangCtx.Provider value={lang}>
+      <Layout onPick={route.kind === 'home' ? pick : null} alt={route.alt ? (lang === 'es' ? { en: route.alt } : { es: route.alt }) : null}>
+        {route.kind === 'service' && <ServicePage page={page} />}
+        {route.kind === 'project' && <ProjectsPage subId={route.sub} />}
+        {route.kind === 'bio' && <BioPage />}
+        {route.kind === 'home' && <Home sel={sel} setSel={setSel} />}
+      </Layout>
+    </LangCtx.Provider>
   )
 }
