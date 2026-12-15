@@ -44,9 +44,12 @@ export const PROJECTS = [
     id: 'web', label: 'WEB',
     subs: [
       { id: 'ecommerce', label: 'E-commerce', items: [
+        { title: 'Disfraces Charo', tech: 'PHP · MySQL · CMS', text: 'Tienda online de disfraces con catálogo, detalle de producto, carrito, checkout, cuentas de cliente y confirmación de pedido. Incluye panel de administración, CMS de contenidos, API para app móvil y base para facturación electrónica.' },
+        { title: 'BlackDrama Shop', tech: 'Tienda online', text: 'Tienda online de moda con catálogo visual, imágenes de producto cuidadas y experiencia de compra pensada para móvil.' },
         { title: 'Tienda móvil con Flutter y MySQL', tech: 'Flutter · MySQL', text: 'Aplicación de tienda en línea conectada a una base de datos MySQL: catálogo de productos, carrito y gestión de pedidos desde el móvil.' },
       ]},
       { id: 'corporativas', label: 'Corporativas', items: [
+        { title: 'Risava Company', tech: 'React · Web corporativa', text: 'Sitio web corporativo de la empresa Risava: presentación de servicios, identidad de marca y contacto, con carga rápida y diseño adaptable.' },
         { title: 'Catálogo industrial CIRSA', tech: 'HTML · CSS · JavaScript', text: 'Sitio corporativo con catálogo por categorías de producto: acoples, abrazaderas y adaptadores hidráulicos, con fichas claras y navegación por familia.' },
         { title: 'Portal de salud "Mes del corazón"', tech: 'HTML · PHP', text: 'Sitio informativo de prevención cardiovascular (chequeos médicos, hábitos) con formulario de contacto por correo.' },
       ]},
