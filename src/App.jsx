@@ -74,6 +74,7 @@ function Counter({ to, prefix = '', suffix = '', duration = 1600 }) {
 const TOTAL_PROJECTS = PROJECTS.reduce((n, g) => n + g.subs.reduce((m, x) => m + x.items.length, 0), 0)
 
 
+const WA_PATH = 'M12 2a10 10 0 00-8.600 15.100L2 22l5-1.300A10 10 0 1012 2zm0 18.200a8.200 8.200 0 01-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1112 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.100-.6.800-.8 1-.3.200-.5.100a6.700 6.700 0 01-3.300-2.900c-.2-.4.200-.4.700-1.300a.5.5 0 000-.5l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.300 3 3 0 00-.9 2.200 5.200 5.200 0 001.100 2.800 11.900 11.900 0 004.600 4.100c1.700.7 2.400.8 3.200.7a2.700 2.700 0 001.800-1.300 2.200 2.200 0 00.2-1.300c-.1-.1-.3-.2-.5-.3z'
 const SOCIAL_PATHS = {
   linkedin: <path d="M4 9h4v11H4zM6 3.5a2.3 2.3 0 110 4.6 2.3 2.3 0 010-4.6zM10 9h3.8v1.6c.6-1 1.9-1.9 3.7-1.9 3.4 0 4.5 2 4.5 5V20h-4v-5.5c0-1.4-.3-2.6-1.9-2.6-1.7 0-2.1 1.2-2.1 2.6V20h-4z" />,
   facebook: <path d="M14 8h3V4h-3a4 4 0 00-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8.5c0-.3.2-.5.5-.5z" />,
@@ -233,6 +234,9 @@ function Layout({ onPick, children }) {
         </div>
       </footer>
 
+      <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className={`wa-fab ${showTop ? 'up' : ''}`} aria-label="Escríbenos por WhatsApp" title="Escríbenos por WhatsApp">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={WA_PATH} /></svg>
+      </a>
       <button type="button" className={`to-top ${showTop ? 'show' : ''}`} aria-label="Volver arriba" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
         <Icon name="arrowup" size={22} />
       </button>
