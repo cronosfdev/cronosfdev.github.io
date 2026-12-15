@@ -79,17 +79,19 @@ export const PROJECTS = [
     subs: [
       { id: 'sap', label: 'SAP', items: [] },
       { id: 'erp', label: 'ERP', items: [
+        { title: 'Sistema Hotelero', tech: 'PHP · MySQL', text: 'Sistema de gestión para hoteles y hostales: habitaciones y su estado, reservas, hospedaje y alquileres, clientes, consumo de productos y servicios, pagos en varias monedas y control de usuarios por perfiles.' },
         { title: 'Sistema de inventario', tech: 'Python · Base de datos', text: 'Control de productos y existencias: altas, bajas, consultas y reportes de stock para pequeños y medianos negocios.' },
       ]},
-      { id: 'a-medida', label: 'A medida', items: [
-        { title: 'Full Ice App — aplicativo a medida', tech: 'Flutter · API REST · Android/iOS', text: 'Aplicación móvil de gestión para una empresa de aire acondicionado: empresas y clientes, visitas técnicas, informes y reportes, adendas, marcación de asistencia, historial, envío por correo y módulo de administración. Conectada a la web mediante API.' },
-      ]},
       { id: 'utilidades', label: 'Utilidades PC', items: [
+        { title: 'TRADUCING — Escucha. Traduce. Conecta.', img: '/games/traducing.png', tech: 'Python · Whisper · Piper · Windows', text: 'Traductor de voz en tiempo real para Windows: captura el audio del PC (Meet, Zoom, Discord, navegadores), lo reconoce, lo traduce y lo lee en tu idioma con voz natural, sin configurar nada en esas apps. Funciona con modelos locales sin conexión y también traduce documentos.' },
         { title: 'PC Remote', tech: 'Flutter · Python', text: 'App móvil con inicio de sesión y pantalla de control para manejar tu PC a distancia, junto a un agente en Python que ejecuta las acciones en el equipo.' },
         { title: 'LimpiadorPC', tech: 'Python · Tkinter', text: 'App de escritorio para Windows que limpia archivos basura, mueve carpetas pesadas a otro disco mediante junctions y audita rutas en proyectos. Se distribuye como .exe.' },
       ]},
       { id: 'agendas', label: 'Agendas', items: [
         { title: 'Sistema de citas médicas', tech: 'Next.js · Supabase · Tailwind', text: 'Plataforma de agenda para clínicas con varias sedes: recepción con la tabla del día, calendario, registro de pacientes y médicos, especialidades y ajustes. Con roles (administrador y personal), gestión de usuarios y cuatro temas visuales (claro, oscuro, sunset y aurora).' },
+      ]},
+      { id: 'a-medida', label: 'Solución a medida', items: [
+        { title: 'Full Ice App — aplicativo a medida', tech: 'Flutter · API REST · Android/iOS', text: 'Aplicación móvil de gestión para una empresa de aire acondicionado: empresas y clientes, visitas técnicas, informes y reportes, adendas, marcación de asistencia, historial, envío por correo y módulo de administración. Conectada a la web mediante API.' },
       ]},
     ],
   },
