@@ -94,6 +94,7 @@ export const findSub = (id) => subs.find((s) => s.id === id)
 
 export const getRoutes = () => [
   { path: '/', kind: 'home', title: HOME_TITLE, description: HOME_DESC, keywords: KEYWORDS, priority: '1.0' },
+  { path: '/bio/', kind: 'bio', title: 'Flavio Vásquez Rojas — CEO de CRONOSF DEV | Desarrollador y analista cloud AWS', description: 'Flavio Vásquez Rojas, CEO de CRONOSF DEV: desarrollador full stack y analista cloud con conocimientos en arquitectura AWS. Trayectoria, tecnologías, certificaciones y proyectos en Lima, Perú.', keywords: 'Flavio Vásquez Rojas, CEO CRONOSF DEV, desarrollador full stack Lima, analista cloud AWS, arquitectura cloud AWS, desarrollador web, desarrollador de apps móviles', priority: '0.8' },
   ...SERVICE_PAGES.map((p) => ({ path: `/${p.slug}/`, kind: 'service', page: p, title: p.title, description: p.description, keywords: p.keywords, priority: '0.9' })),
   ...projectSubs().map((s) => ({
     path: `/proyectos/${s.id}/`, kind: 'project', sub: s.id,

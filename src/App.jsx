@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import GameCanvas from './GameCanvas.jsx'
 import Art from './Art.jsx'
 import { CONTACT, SERVICES, SCOPE, GAMES, STACK, PROJECTS, SOCIALS } from './data.js'
+import { BIO } from './bio.js'
 import { FAQ, SERVICE_PAGES, SERVICE_LINKS, matchRoute, findSub } from './seo.js'
 
 const PATHS = {
@@ -30,6 +31,14 @@ const PATHS = {
   arrowup: <path d="M12 19V5M5 12l7-7 7 7" />,
   chart: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
   pulse: <path d="M3 12h4l3-8 4 16 3-8h4" />,
+  award: <><circle cx="12" cy="9" r="6" /><path d="M8.500 14.500L7 22l5-3 5 3-1.500-7.500" /></>,
+  grad: <path d="M2 9l10-5 10 5-10 5L2 9zM6 11.500V16c0 1.500 2.700 3 6 3s6-1.500 6-3v-4.500M22 9v6" />,
+  mic: <><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0014 0M12 18v3M9 21h6" /></>,
+  video: <><rect x="2" y="5" width="14" height="14" rx="3" /><path d="M16 10l6-3v10l-6-3" /></>,
+  search: <><circle cx="11" cy="11" r="7" /><path d="M21 21l-5-5" /></>,
+  shield: <path d="M12 3l8 3v6c0 4.500-3.200 8-8 9-4.800-1-8-4.500-8-9V6l8-3zM9 12l2 2 4-4" />,
+  briefcase: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18" /></>,
+  user: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7" /></>,
   calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></>,
 }
 const Icon = ({ name, size = 28 }) => (
@@ -190,6 +199,7 @@ function Layout({ onPick, children }) {
                 ))}
               </div>
             </div>
+            <a href="/bio/" onClick={close}>BIO</a>
             <a href="/#contacto" onClick={close}>Contacto</a>
             <a href="/#contacto" className="btn btn-grad small" onClick={close}>Contáctanos</a>
           </nav>
@@ -208,6 +218,7 @@ function Layout({ onPick, children }) {
                 <span className="brand-text"><b>CRONOS<i>F</i></b><small>DEV</small></span>
               </div>
               <p className="foot-text">Desarrollador web y de apps móviles en Lima, Perú. Desarrollo y soluciones a medida.</p>
+              <a className="more" href="/bio/">Conoce al CEO → BIO</a>
               <div className="socials">
                 {SOCIALS.map((s) => (
                   <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer me" aria-label={s.label} title={s.label} className={`social ${s.id}`}>
@@ -494,6 +505,177 @@ function ProjectsPage({ subId }) {
   )
 }
 
+function BioPage() {
+  const initials = BIO.name.split(' ').filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]).join('')
+  const stats = [
+    { icon: 'clock', to: 15, prefix: '+', label: 'años de experiencia', sub: 'en sistemas y desarrollo' },
+    { icon: 'folder', to: TOTAL_PROJECTS, prefix: '+', label: 'proyectos en portafolio', sub: 'web, apps, juegos y sistemas' },
+    { icon: 'briefcase', to: BIO.career.length, prefix: '+', label: 'empresas y organizaciones', sub: 'donde he trabajado' },
+    { icon: 'devices', to: 6, label: 'plataformas', sub: 'Web · Android · iOS · Windows · Linux · Mac' },
+  ]
+  const featured = BIO.featured.map(findSub).filter(Boolean).filter(hasItems)
+  return (
+    <>
+      <section className="bio-hero">
+        <div className="container bio-grid">
+          <div>
+            <span className="badge"><i /> {BIO.role}</span>
+            <h1 className="bio-name">{BIO.name.split(' ').slice(0, -2).join(' ')} <span className="grad-text">{BIO.name.split(' ').slice(-2).join(' ')}</span></h1>
+            <p className="bio-headline">{BIO.headline}</p>
+            <p className="lead">{BIO.about[0]}</p>
+            <div className="cta">
+              <a href="/#contacto" className="btn btn-grad">Hablemos de tu proyecto</a>
+              <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-outline">WhatsApp</a>
+            </div>
+            <div className="socials bio-socials">
+              {SOCIALS.map((s) => (
+                <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer me" aria-label={s.label} title={s.label} className={`social ${s.id}`}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{SOCIAL_PATHS[s.id]}</svg>
+                </a>
+              ))}
+            </div>
+          </div>
+          <div className="portrait-wrap">
+            <div className="orbit o1" /><div className="orbit o2" />
+            <div className="portrait">
+              {BIO.photo ? <img src={BIO.photo} alt={BIO.name} /> : <span>{initials}</span>}
+            </div>
+            <div className="float-chip c1"><Icon name="cloud" size={18} /> AWS</div>
+            <div className="float-chip c2"><Icon name="mobile" size={18} /> Flutter</div>
+            <div className="float-chip c3"><Icon name="code" size={18} /> Python · PHP</div>
+          </div>
+        </div>
+        <div className="container stats stats4">
+          {stats.map((s) => (
+            <div className="stat" key={s.label}>
+              <div className="stat-icon"><Icon name={s.icon} size={24} /></div>
+              <div className="stat-num"><Counter to={s.to} prefix={s.prefix || ''} /></div>
+              <b>{s.label}</b>
+              <span>{s.sub}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section" id="sobre-mi">
+        <div className="container about-grid">
+          <div>
+            <p className="eyebrow">Sobre mí</p>
+            <h2>Código, nube e ideas que funcionan</h2>
+          </div>
+          <div>
+            {BIO.about.slice(1).map((t) => <p className="lead wide" key={t}>{t}</p>)}
+            <ul className="chips about-chips">{BIO.stack.map((s) => <li key={s}>{s}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider" />
+
+      <section className="section alt" id="especialidades">
+        <div className="container">
+          <p className="eyebrow">Especialidades</p>
+          <h2>Lo que hago</h2>
+          <div className="grid4 expert">
+            {BIO.expertise.map((e, i) => (
+              <article className="card beam" key={e.title}>
+                <div className="pcard-top"><div className="icon"><Icon name={e.icon} /></div><span className="pnum">{String(i + 1).padStart(2, '0')}</span></div>
+                <h3>{e.title}</h3>
+                <p>{e.text}</p>
+                <div className="chips-sm">{e.tags.map((t) => <span key={t}>{t}</span>)}</div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="trayectoria">
+        <div className="container">
+          <p className="eyebrow">Trayectoria profesional</p>
+          <h2>Más de 15 años construyendo sistemas</h2>
+          <ol className="timeline">
+            {BIO.career.map((c) => (
+              <li key={c.period + c.org} className={c.now ? 'now' : ''}>
+                <span className="tl-dot"><Icon name="briefcase" size={14} /></span>
+                <div className="tl-card">
+                  <span className="tl-period">{c.period}</span>
+                  <h3>{c.role}</h3>
+                  <b className="tl-org">{c.org}</b>
+                  <p>{c.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section alt" id="videojuegos">
+        <div className="container">
+          <p className="eyebrow">Línea de tiempo</p>
+          <h2>Mi historia con los videojuegos</h2>
+          <ol className="timeline violet">
+            {BIO.games.map((g) => (
+              <li key={g.title}>
+                <span className="tl-dot"><Icon name={g.icon} size={14} /></span>
+                <div className="tl-card">
+                  <span className="tl-period">{g.period}</span>
+                  <h3>{g.title}</h3>
+                  <p>{g.text}</p>
+                  {g.href && <a className="more" href={g.href} target="_blank" rel="noopener noreferrer">Ver canal →</a>}
+                  {g.link && <a className="more" href={g.link[0]}>{g.link[1]} →</a>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section" id="formacion">
+        <div className="container">
+          <p className="eyebrow">Formación</p>
+          <h2>Certificaciones y educación</h2>
+          <div className="grid3">
+            {BIO.education.map((e) => (
+              <article className="card edu" key={e.title}>
+                <div className="icon"><Icon name={e.icon} /></div>
+                <span className="tl-period">{e.period}</span>
+                <h3>{e.title}</h3>
+                <p>{e.org}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section alt" id="proyectos-destacados">
+        <div className="container">
+          <p className="eyebrow">Portafolio</p>
+          <h2>Proyectos destacados</h2>
+          <div className="related">
+            {featured.map((x) => (
+              <a key={x.id} className="rel-card" href={`/proyectos/${x.id}/`}>
+                <Icon name={SUB_ICON[x.id]} size={22} />
+                <b>{x.label}</b>
+                <span>{x.items.length} {x.items.length === 1 ? 'proyecto' : 'proyectos'}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ContactSection />
+      {ldJson({
+        '@context': 'https://schema.org', '@type': 'Person', name: BIO.name, jobTitle: 'CEO y fundador de CRONOSF DEV', description: BIO.headline,
+        url: 'https://cronosfdev.github.io/bio/', worksFor: { '@type': 'Organization', name: 'CRONOSF DEV', url: 'https://cronosfdev.github.io/' },
+        address: { '@type': 'PostalAddress', addressLocality: 'Lima', addressCountry: 'PE' },
+        sameAs: SOCIALS.filter((s) => s.id !== 'discord').map((s) => s.url),
+        knowsAbout: ['AWS', 'Arquitectura cloud', 'Desarrollo web', 'Apps móviles', 'Flutter', 'Python', 'PHP', 'Software a medida'],
+        alumniOf: { '@type': 'EducationalOrganization', name: 'INSTTEL — Instituto Tecnológico de Lima' },
+      })}
+    </>
+  )
+}
+
 export default function App({ path = '/' }) {
   const route = matchRoute(path)
   const [sel, setSel] = useState(route.sub || 'ecommerce')
@@ -502,6 +684,7 @@ export default function App({ path = '/' }) {
     <Layout onPick={route.kind === 'home' ? pick : null}>
       {route.kind === 'service' && <ServicePage page={route.page} />}
       {route.kind === 'project' && <ProjectsPage subId={route.sub} />}
+      {route.kind === 'bio' && <BioPage />}
       {route.kind === 'home' && <Home sel={sel} setSel={setSel} />}
     </Layout>
   )
