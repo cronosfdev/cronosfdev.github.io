@@ -338,3 +338,4 @@ h1.eyebrow { font-family: 'Inter', sans-serif; font-weight: 500; line-height: 1.
 }
 @media (max-width: 560px) { .stats4 { grid-template-columns: 1fr; } .float-chip.c2 { left: -4px; } }
 @media (prefers-reduced-motion: reduce) { .orbit, .float-chip, .badge i, .timeline li.now .tl-dot { animation: none; } }
+.portrait img { object-position: center 22%; }

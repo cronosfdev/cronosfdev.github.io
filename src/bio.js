@@ -3,7 +3,7 @@ export const BIO = {
   name: 'Flavio Vásquez Rojas',
   role: 'CEO & Fundador de CRONOSF DEV',
   headline: 'Desarrollador Full Stack · Analista cloud (AWS) · Software a medida',
-  photo: null, // pon aquí la ruta de tu foto, p. ej. '/bio/flavio.jpg'
+  photo: '/bio/flavio.jpg',
   about: [
     'Soy Flavio Vásquez Rojas, CEO y fundador de CRONOSF DEV. Egresado en Computación e Informática, con experiencia en sistemas, procesos, logística, programación, soporte IT y análisis de plataformas.',
     'Desarrollo sitios web, aplicaciones móviles y sistemas a medida con Python, .NET, PHP y JavaScript, y tengo conocimientos en arquitectura cloud en AWS. Me apoyo en inteligencia artificial (Claude) para analizar requerimientos, programar, probar y documentar más rápido, sin perder calidad.',
