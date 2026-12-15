@@ -3,7 +3,7 @@
 export const CONTACT = {
   email: 'cronosfvr@gmail.com',
   phoneDisplay: '+51 994 370 414',
-  whatsapp: 'https://wa.me/51994370414',
+  whatsapp: 'https://wa.me/51994370414?text=Hola%20CRONOSF%20DEV%2C%20estoy%20interesado%20en%20consultar%20sobre%20un%20desarrollo',
   location: 'Lima, Perú',
 }
 
