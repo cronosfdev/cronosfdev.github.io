@@ -64,9 +64,6 @@ export const PROJECTS = [
         { title: 'Ranking y monedas (Leaderboard)', tech: 'PHP · API REST', text: 'Servicio para juegos que guarda usuarios, monedas y puntuación, y devuelve el ranking en tiempo real.' },
       ]},
       { id: 'juegos-app', label: 'App móvil', items: [] },
-      { id: 'juegos-retro', label: 'Retro', items: [
-        { title: 'Traducciones de juegos retro (SNES)', tech: 'Python · ROM hacking', text: 'Traducción al español de clásicos de Super Nintendo: extracción de textos, edición de fuentes, diálogos y reinserción en la ROM, con herramientas propias en Python.' },
-      ]},
     ],
   },
   {
