@@ -50,7 +50,7 @@ export const PROJECTS = [
       ]},
       { id: 'corporativas', label: 'Corporativas', items: [
         { title: 'Full Ice E.I.R.L', tech: 'PHP · MySQL · Panel admin', text: 'Sitio web de empresa de aire acondicionado: servicios, planes y precios, equipo, testimonios, preguntas frecuentes y solicitud de cotización en línea. Incluye panel de administración para gestionar contenidos, mensajes y formularios recibidos, y una API que alimenta su aplicativo móvil.' },
-        { title: 'Risava Company', tech: 'React · Web corporativa', text: 'Sitio web corporativo de la empresa Risava: presentación de servicios, identidad de marca y contacto, con carga rápida y diseño adaptable.' },
+        { title: 'The RIVA Company', tech: 'React · Vite · Supabase · CMS', text: 'Sitio corporativo en inglés para una marca de pisos de madera de roble europeo: colecciones de producto, proyectos, profesionales, localizador de showrooms, blog y preguntas frecuentes. Incluye CMS propio para editar páginas, menús, proyectos, blog, formularios y mensajes, con SEO optimizado.' },
         { title: 'Catálogo industrial CIRSA', tech: 'HTML · CSS · JavaScript', text: 'Sitio corporativo con catálogo por categorías de producto: acoples, abrazaderas y adaptadores hidráulicos, con fichas claras y navegación por familia.' },
         { title: 'Portal de salud "Mes del corazón"', tech: 'HTML · PHP', text: 'Sitio informativo de prevención cardiovascular (chequeos médicos, hábitos) con formulario de contacto por correo.' },
       ]},
@@ -86,7 +86,7 @@ export const PROJECTS = [
         { title: 'LimpiadorPC', tech: 'Python · Tkinter', text: 'App de escritorio para Windows que limpia archivos basura, mueve carpetas pesadas a otro disco mediante junctions y audita rutas en proyectos. Se distribuye como .exe.' },
       ]},
       { id: 'agendas', label: 'Agendas', items: [
-        { title: 'Agenda de citas médicas', tech: 'Web / App móvil', text: 'Gestión de citas para clínicas y consultorios: reserva por paciente y especialista, calendario y control de la atención.' },
+        { title: 'Sistema de citas médicas', tech: 'Next.js · Supabase · Tailwind', text: 'Plataforma de agenda para clínicas con varias sedes: recepción con la tabla del día, calendario, registro de pacientes y médicos, especialidades y ajustes. Con roles (administrador y personal), gestión de usuarios y cuatro temas visuales (claro, oscuro, sunset y aurora).' },
       ]},
     ],
   },
