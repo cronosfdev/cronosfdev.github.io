@@ -79,7 +79,7 @@ export const PROJECTS = [
     subs: [
       { id: 'sap', label: 'SAP', items: [] },
       { id: 'erp', label: 'ERP', items: [
-        { title: 'Sistema Hotelero', tech: 'PHP · MySQL', text: 'Sistema de gestión para hoteles y hostales: habitaciones y su estado, reservas, hospedaje y alquileres, clientes, consumo de productos y servicios, pagos en varias monedas y control de usuarios por perfiles.' },
+        { title: 'Sistema Hotelero', tech: 'Sistema a medida', text: 'Sistema de gestión hotelera a medida: reservas, control de habitaciones, check-in y check-out, clientes, cobros y reportes para hoteles y hostales, adaptado a la operación de cada negocio.' },
         { title: 'Sistema de inventario', tech: 'Python · Base de datos', text: 'Control de productos y existencias: altas, bajas, consultas y reportes de stock para pequeños y medianos negocios.' },
       ]},
       { id: 'dashboards', label: 'Dashboards', items: [
