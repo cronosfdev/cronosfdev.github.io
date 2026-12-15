@@ -61,6 +61,9 @@ export const PROJECTS = [
         { title: 'Ranking y monedas (Leaderboard)', tech: 'PHP · API REST', text: 'Servicio para juegos que guarda usuarios, monedas y puntuación, y devuelve el ranking en tiempo real.' },
       ]},
       { id: 'juegos-app', label: 'App móvil', items: [] },
+      { id: 'juegos-retro', label: 'Retro', items: [
+        { title: 'Traducciones de juegos retro (SNES)', tech: 'Python · ROM hacking', text: 'Traducción al español de clásicos de Super Nintendo: extracción de textos, edición de fuentes, diálogos y reinserción en la ROM, con herramientas propias en Python.' },
+      ]},
     ],
   },
   {
@@ -69,6 +72,10 @@ export const PROJECTS = [
       { id: 'sap', label: 'SAP', items: [] },
       { id: 'erp', label: 'ERP', items: [
         { title: 'Sistema de inventario', tech: 'Python · Base de datos', text: 'Control de productos y existencias: altas, bajas, consultas y reportes de stock para pequeños y medianos negocios.' },
+      ]},
+      { id: 'utilidades', label: 'Utilidades PC', items: [
+        { title: 'PC Remote', tech: 'Python', text: 'Herramienta para controlar tu PC a distancia desde otro dispositivo: acciones remotas rápidas sin instalar software pesado.' },
+        { title: 'LimpiadorPC', tech: 'Python · Tkinter', text: 'App de escritorio para Windows que limpia archivos basura, mueve carpetas pesadas a otro disco mediante junctions y audita rutas en proyectos. Se distribuye como .exe.' },
       ]},
       { id: 'agendas', label: 'Agendas', items: [
         { title: 'Agenda de citas médicas', tech: 'Web / App móvil', text: 'Gestión de citas para clínicas y consultorios: reserva por paciente y especialista, calendario y control de la atención.' },
