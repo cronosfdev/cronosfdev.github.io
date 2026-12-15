@@ -225,7 +225,7 @@ export default function App() {
                 {current.items.map((it, i) => (
                   <article className="card pcard" key={it.title}>
                     <div className="pcard-top">
-                      <div className="icon"><Icon name={SUB_ICON[sel]} /></div>
+                      {it.img ? <img className={`app-icon${it.portrait ? " portrait" : ""}`} src={it.img} alt={it.title} loading="lazy" /> : <div className="icon"><Icon name={SUB_ICON[sel]} /></div>}
                       <span className="pnum">{String(i + 1).padStart(2, '0')}</span>
                     </div>
                     <h3>{it.title}</h3>

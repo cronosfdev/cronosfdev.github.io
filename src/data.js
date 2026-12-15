@@ -60,14 +60,17 @@ export const PROJECTS = [
     id: 'juegos', label: 'JUEGOS',
     subs: [
       { id: 'juegos-web', label: 'Web', items: [
-        { title: 'Bull Games TCG — versión web', tech: 'React · TypeScript · Node · Supabase', text: 'Plataforma web de juego de cartas multijugador: tablero con fases de turno, partidas PvP y contra IA, selección de mazos, amigos y chat, rankings, tienda con pagos PayPal y panel de administración. Backend en Node con motor de juego y sockets en tiempo real.' },
+        { title: 'Bull Games TCG — versión web', img: '/games/card-back.png', portrait: true, tech: 'React · TypeScript · Node · Supabase', text: 'Plataforma web de juego de cartas multijugador: tablero con fases de turno, partidas PvP y contra IA, selección de mazos, amigos y chat, rankings, tienda con pagos PayPal y panel de administración. Backend en Node con motor de juego y sockets en tiempo real.' },
         { title: 'MapleBull Web', tech: 'React · PHP · MySQL', text: 'Portal para un servidor de juego: registro, login, recuperación de contraseña, perfil de cuenta y panel de administración conectado al esquema real del servidor.' },
         { title: 'Liga de clanes', tech: 'PHP · MySQL', text: 'Sistema web de liga para comunidades de jugadores: clanes, partidas, resultados y tablas de posiciones.' },
         { title: 'Ranking y monedas (Leaderboard)', tech: 'PHP · API REST', text: 'Servicio para juegos que guarda usuarios, monedas y puntuación, y devuelve el ranking en tiempo real.' },
       ]},
       { id: 'juegos-app', label: 'App móvil', items: [
-        { title: 'PlayerTracker', tech: 'Flutter · Android · APIs de juegos', text: 'Tu perfil en todos los juegos: consulta estadísticas, rangos y progreso de jugadores de distintos títulos desde una sola app. Publicada para Android con versiones en distribución, anuncios y compras integradas.' },
-        { title: 'Bull Games TCG — app Android', tech: 'Flutter · Socket · Android', text: 'Juego de cartas coleccionables (TCG) para móvil: colección, mazos, sobres de cartas, partidas PvP en tiempo real con lobby, amigos y chat, rankings, tienda con Bull Coins y panel de administración.' },
+        { title: 'PlayerTracker', img: '/games/playertracker.png', tech: 'Flutter · Android · APIs de juegos', text: 'Tu perfil en todos los juegos: consulta estadísticas, rangos y progreso de jugadores de distintos títulos desde una sola app. Publicada para Android con versiones en distribución, anuncios y compras integradas.' },
+        { title: 'Bull Games TCG — app Android', img: '/games/card-back.png', portrait: true, tech: 'Flutter · Socket · Android', text: 'Juego de cartas coleccionables (TCG) para móvil: colección, mazos, sobres de cartas, partidas PvP en tiempo real con lobby, amigos y chat, rankings, tienda con Bull Coins y panel de administración.' },
+        { title: 'Defenders Tactics (Kryvandel)', img: '/games/defenders-tactics.png', tech: 'Flutter · Flame · Android', text: 'RPG táctico isométrico por turnos con arte pixel art: campaña con mundos y niveles, héroes y enemigos con habilidades, magias, objetos y tienda, duelos por escuadrones y actualizaciones dentro de la app.' },
+        { title: 'Galaxy Impact', img: '/games/galaxy-impact.png', tech: 'Flutter · Android', text: 'Shooter espacial de acción con niveles temáticos (planeta de hielo, mundo volcánico, nebulosa), jefes finales, efectos y música, con estética sci-fi neón retro.' },
+        { title: 'Turrets Defend — Endless Mode', img: '/games/turrets-defend.png', tech: 'Flutter · API · Android', text: 'Juego de defensa con torretas: coloca y mejora tus defensas contra oleadas sin fin, con jefes, efectos de ataque y explosiones, audio, idiomas y servidor propio para datos y actualizaciones.' },
       ]},
     ],
   },

@@ -194,3 +194,8 @@ h2.mt { margin-top: 72px; margin-bottom: 12px; }
   .games { grid-template-columns: 1fr; margin-top: 64px; }
 }
 @media (max-width: 560px) { .scope { grid-template-columns: 1fr; } }
+
+.app-icon { width: 64px; height: 64px; object-fit: contain; border-radius: 16px; box-shadow: 0 8px 22px -8px rgba(0, 0, 0, .7); transition: transform .25s; }
+.pcard:hover .app-icon { transform: scale(1.08) rotate(-3deg); }
+.app-icon.portrait { width: auto; height: 96px; border-radius: 8px; }
+.pcard:hover .app-icon.portrait { transform: scale(1.06) rotate(3deg); }
