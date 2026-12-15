@@ -64,7 +64,10 @@ export const PROJECTS = [
         { title: 'Liga de clanes', tech: 'PHP · MySQL', text: 'Sistema web de liga para comunidades de jugadores: clanes, partidas, resultados y tablas de posiciones.' },
         { title: 'Ranking y monedas (Leaderboard)', tech: 'PHP · API REST', text: 'Servicio para juegos que guarda usuarios, monedas y puntuación, y devuelve el ranking en tiempo real.' },
       ]},
-      { id: 'juegos-app', label: 'App móvil', items: [] },
+      { id: 'juegos-app', label: 'App móvil', items: [
+        { title: 'PlayerTracker', tech: 'Flutter · Android · APIs de juegos', text: 'Tu perfil en todos los juegos: consulta estadísticas, rangos y progreso de jugadores de distintos títulos desde una sola app. Publicada para Android con versiones en distribución, anuncios y compras integradas.' },
+        { title: 'Card Game — TCG para Android', tech: 'Flutter · Android', text: 'Juego de cartas coleccionables (TCG) para móvil: colecciona cartas, arma tu mazo y compite en partidas por turnos.' },
+      ]},
     ],
   },
   {
