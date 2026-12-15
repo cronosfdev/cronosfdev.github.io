@@ -7,6 +7,13 @@ export const CONTACT = {
   location: 'Lima, Perú',
 }
 
+export const SOCIALS = [
+  { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/flavio-vasquez' },
+  { id: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/cronosf' },
+  { id: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@Cronosfvr' },
+  { id: 'discord', label: 'Discord', url: 'https://discord.com/users/331504835180363787' },
+]
+
 export const SERVICES = [
   { icon: 'web', title: 'Sitios Web', text: 'Modernos, rápidos y escalables: corporativos, portales, landing pages y tiendas online.' },
   { icon: 'mobile', title: 'Apps Móviles', text: 'Aplicaciones nativas y multiplataforma para iOS & Android, listas para las tiendas.' },

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import GameCanvas from './GameCanvas.jsx'
 import Art from './Art.jsx'
-import { CONTACT, SERVICES, SCOPE, GAMES, STACK, PROJECTS } from './data.js'
+import { CONTACT, SERVICES, SCOPE, GAMES, STACK, PROJECTS, SOCIALS } from './data.js'
 import { FAQ, SERVICE_PAGES, SERVICE_LINKS, matchRoute, findSub } from './seo.js'
 
 const PATHS = {
@@ -74,8 +74,15 @@ function Counter({ to, prefix = '', suffix = '', duration = 1600 }) {
 const TOTAL_PROJECTS = PROJECTS.reduce((n, g) => n + g.subs.reduce((m, x) => m + x.items.length, 0), 0)
 
 
+const SOCIAL_PATHS = {
+  linkedin: <path d="M4 9h4v11H4zM6 3.5a2.3 2.3 0 110 4.6 2.3 2.3 0 010-4.6zM10 9h3.8v1.6c.6-1 1.9-1.9 3.7-1.9 3.4 0 4.5 2 4.5 5V20h-4v-5.5c0-1.4-.3-2.6-1.9-2.6-1.7 0-2.1 1.2-2.1 2.6V20h-4z" />,
+  facebook: <path d="M14 8h3V4h-3a4 4 0 00-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8.5c0-.3.2-.5.5-.5z" />,
+  youtube: <path d="M21.6 7.2a2.6 2.6 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.200 0-7.800.4A2.600 2.600 0 002.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.600 2.600 0 001.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.600 2.600 0 001.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3z" />,
+  discord: <path d="M19.300 5.400A16 16 0 0015.400 4.200l-.5 1a14.800 14.800 0 00-4.400 0l-.5-1a16 16 0 00-3.900 1.200C3.600 9.100 3 12.700 3.300 16.300a16 16 0 004.800 2.400l1-1.600c-.6-.2-1.100-.5-1.600-.8l.4-.3c3.100 1.400 6.500 1.400 9.600 0l.4.300c-.5.300-1 .6-1.600.8l1 1.600a16 16 0 004.800-2.400c.4-4.200-.7-7.800-2.800-10.900zM9.200 14.100c-.9 0-1.600-.8-1.600-1.800s.7-1.800 1.600-1.800 1.600.8 1.600 1.800-.7 1.800-1.600 1.800zm5.600 0c-.9 0-1.600-.8-1.600-1.800s.7-1.800 1.600-1.800 1.600.8 1.600 1.800-.7 1.800-1.600 1.800z" />,
+}
 const ldJson = (obj) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(obj) }} />
 const hasItems = (x) => x.items.length > 0
+const chunk = (arr, n) => Array.from({ length: Math.ceil(arr.length / n) }, (_, i) => arr.slice(i * n, i * n + n))
 
 function ProjectCard({ it, i, icon }) {
   return (
@@ -200,15 +207,24 @@ function Layout({ onPick, children }) {
                 <span className="brand-text"><b>CRONOS<i>F</i></b><small>DEV</small></span>
               </div>
               <p className="foot-text">Desarrollador web y de apps móviles en Lima, Perú. Desarrollo y soluciones a medida.</p>
+              <div className="socials">
+                {SOCIALS.map((s) => (
+                  <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer me" aria-label={s.label} title={s.label} className={`social ${s.id}`}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{SOCIAL_PATHS[s.id]}</svg>
+                  </a>
+                ))}
+              </div>
             </div>
             <nav aria-label="Servicios">
               <strong>Servicios</strong>
               {SERVICE_PAGES.map((p, i) => <a key={p.slug} href={SERVICE_LINKS[i]}>{p.crumb}</a>)}
             </nav>
-            <nav aria-label="Proyectos">
-              <strong>Proyectos</strong>
-              {PROJECTS.flatMap((g) => g.subs).filter(hasItems).map((x) => <a key={x.id} href={`/proyectos/${x.id}/`}>{x.label}</a>)}
-            </nav>
+            {chunk(PROJECTS.flatMap((g) => g.subs).filter(hasItems), 4).map((col, i) => (
+              <nav key={i} aria-label={i === 0 ? 'Proyectos' : `Proyectos ${i + 1}`}>
+                <strong aria-hidden={i > 0 ? 'true' : undefined}>{i === 0 ? 'Proyectos' : '\u00a0'}</strong>
+                {col.map((x) => <a key={x.id} href={`/proyectos/${x.id}/`}>{x.label}</a>)}
+              </nav>
+            ))}
           </div>
           <div className="foot-inner">
             <span>Web · Apps · Solutions</span>

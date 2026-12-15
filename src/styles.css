@@ -249,9 +249,15 @@ h1.eyebrow { font-family: 'Inter', sans-serif; font-weight: 500; line-height: 1.
 .pill:hover { border-color: var(--cyan); }
 .pill.on { background: var(--grad); border-color: transparent; color: #fff; }
 .cta.center { justify-content: center; margin-top: 48px; }
-.foot-cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; padding-bottom: 28px; margin-bottom: 20px; border-bottom: 1px solid rgba(148, 163, 184, .12); }
+.foot-cols { display: grid; grid-template-columns: 1.5fr 1.2fr repeat(3, 1fr); gap: 28px; padding-bottom: 28px; margin-bottom: 20px; border-bottom: 1px solid rgba(148, 163, 184, .12); }
 .foot-cols nav { display: grid; align-content: start; gap: 8px; font-size: .88rem; }
 .foot-cols nav strong { color: #fff; font-family: 'Space Grotesk'; margin-bottom: 4px; }
 .foot-cols nav a:hover { color: var(--cyan); }
 .foot-text { margin-top: 12px; max-width: 320px; font-size: .85rem; }
-@media (max-width: 900px) { .foot-cols { grid-template-columns: 1fr; } .path .more { display: none; } }
+@media (max-width: 1000px) { .foot-cols { grid-template-columns: repeat(3, 1fr); } .foot-cols > div:first-child { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .foot-cols { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) { .path .more { display: none; } }
+
+.socials { display: flex; gap: 10px; margin-top: 18px; }
+.social { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; color: var(--text); background: var(--surface); border: 1px solid rgba(148, 163, 184, .18); transition: transform .2s, color .2s, border-color .2s, background .2s; }
+.social:hover { transform: translateY(-3px); color: #fff; border-color: transparent; background: var(--grad); box-shadow: 0 10px 24px -10px rgba(123, 97, 255, .9); }
