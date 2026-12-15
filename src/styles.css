@@ -98,3 +98,29 @@ h2.mt { margin-top: 72px; margin-bottom: 12px; }
   .links.open { display: flex; }
 }
 @media (max-width: 560px) { .grid4 { grid-template-columns: 1fr; } }
+
+/* Dropdown Proyectos */
+.dd { position: relative; }
+.dd-btn { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 0; }
+.dd-btn:hover, .dd.show .dd-btn { color: #fff; }
+.dd-panel { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: 18px; }
+.dd.show .dd-panel { display: flex; gap: 8px; }
+.dd-panel::before { content: ''; position: absolute; inset: 18px 0 0; background: var(--surface); border: 1px solid rgba(0, 209, 255, .25); border-radius: 16px; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .8); z-index: -1; }
+.dd-col { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; min-width: 150px; }
+.dd-col strong { font-family: 'Space Grotesk'; font-size: .72rem; letter-spacing: .2em; color: var(--cyan); margin-bottom: 6px; }
+.dd-col button { background: none; border: 0; color: var(--text); font: inherit; text-align: left; padding: 6px 8px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+.dd-col button:hover { background: rgba(0, 209, 255, .1); color: #fff; }
+.ptabs { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-bottom: 28px; }
+.pgroup { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pgroup span { font-size: .72rem; letter-spacing: .2em; color: var(--muted); margin-right: 4px; }
+.pgroup button { padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, .25); background: var(--surface); color: var(--text); font: inherit; font-size: .85rem; cursor: pointer; }
+.pgroup button.on { background: var(--grad); border-color: transparent; color: #fff; }
+.path { font-size: 1.1rem; margin-bottom: 18px; color: var(--muted); }
+.path i { color: var(--cyan); font-style: normal; }
+.card.empty { max-width: 560px; }
+.card.empty a { color: var(--cyan); text-decoration: underline; }
+@media (max-width: 900px) {
+  .dd-panel { position: static; transform: none; padding-top: 10px; }
+  .dd-panel::before { inset: 10px 0 0; }
+  .dd.show .dd-panel { flex-direction: column; }
+}

@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { CONTACT, SERVICES, SCOPE, SOLUTIONS, GAMES, STACK } from './data.js'
+import { useState, useEffect, useRef } from 'react'
+import { CONTACT, SERVICES, SCOPE, GAMES, STACK, PROJECTS } from './data.js'
 
 const Icon = ({ name }) => {
   const p = { width: 28, height: 28, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' }
@@ -15,15 +15,22 @@ const Icon = ({ name }) => {
   }
 }
 
-const NAV = [
-  ['inicio', 'Inicio'],
-  ['servicios', 'Servicios'],
-  ['proyectos', 'Proyectos'],
-  ['contacto', 'Contacto'],
-]
+const NAV_LEFT = [['inicio', 'Inicio'], ['servicios', 'Servicios']]
+const NAV_RIGHT = [['contacto', 'Contacto']]
 
 export default function App() {
   const [open, setOpen] = useState(false)
+  const [menu, setMenu] = useState(false)
+  const [sel, setSel] = useState('ecommerce')
+  const navRef = useRef(null)
+  useEffect(() => {
+    const close = (e) => { if (navRef.current && !navRef.current.contains(e.target)) setMenu(false) }
+    document.addEventListener('click', close)
+    return () => document.removeEventListener('click', close)
+  }, [])
+  const pick = (id) => { setSel(id); setMenu(false); setOpen(false); document.getElementById('proyectos')?.scrollIntoView({ behavior: 'smooth' }) }
+  const group = PROJECTS.find((g) => g.subs.some((x) => x.id === sel))
+  const current = group.subs.find((x) => x.id === sel)
   const [form, setForm] = useState({ nombre: '', email: '', mensaje: '' })
 
   const send = (e) => {
@@ -41,12 +48,28 @@ export default function App() {
           <a href="#inicio" className="brand" aria-label="CRONOSF DEV">
             <img src="/logos/logo_cronosf_test1.jpg" alt="" width="40" height="40" />
             <span className="brand-text">
-              <b>CRONOSF<i>F</i></b>
+              <b>CRONOS<i>F</i></b>
               <small>DEV</small>
             </span>
           </a>
           <nav className={`links ${open ? 'open' : ''}`}>
-            {NAV.map(([id, label]) => (
+            {NAV_LEFT.map(([id, label]) => (
+              <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>
+            ))}
+            <div className={`dd ${menu ? 'show' : ''}`} ref={navRef} onMouseEnter={() => setMenu(true)} onMouseLeave={() => setMenu(false)}>
+              <button type="button" className="dd-btn" aria-expanded={menu} onClick={() => setMenu(!menu)}>Proyectos <span aria-hidden>▾</span></button>
+              <div className="dd-panel">
+                {PROJECTS.map((g) => (
+                  <div className="dd-col" key={g.id}>
+                    <strong>{g.label}</strong>
+                    {g.subs.map((x) => (
+                      <button type="button" key={x.id} onClick={() => pick(x.id)}>→ {x.label}</button>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+            {NAV_RIGHT.map(([id, label]) => (
               <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>
             ))}
             <a href="#contacto" className="btn btn-grad small" onClick={() => setOpen(false)}>Contáctanos</a>
@@ -103,7 +126,7 @@ export default function App() {
                 </article>
               ))}
             </div>
-            <h3 className="sub">Hasta dónde podemos llegar</h3>
+            <h3 className="sub">SOLUCIONES A TU ALCANCE</h3>
             <ul className="scope">
               {SCOPE.map((s) => <li key={s}>{s}</li>)}
             </ul>
@@ -113,16 +136,34 @@ export default function App() {
         <section id="proyectos" className="section alt">
           <div className="container">
             <p className="eyebrow">Experiencia comprobada</p>
-            <h2>Soluciones que ya hemos creado</h2>
-            <div className="grid3">
-              {SOLUTIONS.map((s) => (
-                <article className="card" key={s.title}>
-                  <span className="tag">{s.tag}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </article>
+            <h2>Proyectos</h2>
+            <div className="ptabs">
+              {PROJECTS.map((g) => (
+                <div key={g.id} className="pgroup">
+                  <span>{g.label}</span>
+                  {g.subs.map((x) => (
+                    <button type="button" key={x.id} className={x.id === sel ? 'on' : ''} onClick={() => setSel(x.id)}>{x.label}</button>
+                  ))}
+                </div>
               ))}
             </div>
+            <h3 className="path">{group.label} <i>→</i> {current.label}</h3>
+            {current.items.length ? (
+              <div className="grid3">
+                {current.items.map((it) => (
+                  <article className="card" key={it.title}>
+                    <span className="tag">{it.tech}</span>
+                    <h3>{it.title}</h3>
+                    <p>{it.text}</p>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div className="card empty">
+                <h3>Próximamente en esta categoría</h3>
+                <p>Estamos preparando esta galería. Si buscas una solución de {current.label}, <a href="#contacto">cuéntanos tu caso</a>.</p>
+              </div>
+            )}
 
             <h2 className="mt">Juegos</h2>
             <p className="lead narrow">También desarrollamos videojuegos, muchos de ellos construidos junto a Claude, la IA de Anthropic.</p>
@@ -163,7 +204,7 @@ export default function App() {
         <div className="container foot-inner">
           <div className="brand">
             <img src="/logos/logo_cronosf_test1.jpg" alt="" width="32" height="32" />
-            <span className="brand-text"><b>CRONOSF<i>F</i></b><small>DEV</small></span>
+            <span className="brand-text"><b>CRONOS<i>F</i></b><small>DEV</small></span>
           </div>
           <span>Web · Apps · Solutions</span>
           <span>© {new Date().getFullYear()} CRONOSF DEV · Lima, Perú</span>

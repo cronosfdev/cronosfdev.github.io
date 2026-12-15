@@ -29,19 +29,50 @@ export const SCOPE = [
   'Consultoría técnica',
 ]
 
-export const SOLUTIONS = [
-  { tag: 'Sistemas', title: 'Sistemas de inventario y gestión', text: 'Control de stock, ventas, clientes y reportes para negocios y empresas.' },
-  { tag: 'Web', title: 'Portales con cuentas de usuario', text: 'Registro, login, perfiles, recuperación de contraseña y paneles de administración.' },
-  { tag: 'E-commerce', title: 'Tiendas y pagos online', text: 'Catálogos, carritos y pasarelas de pago integradas a tu sitio.' },
-  { tag: 'Mobile', title: 'Apps móviles conectadas', text: 'Aplicaciones que se conectan a bases de datos y servicios en tiempo real.' },
-  { tag: 'Backend', title: 'APIs y bases de datos', text: 'Servicios robustos con MySQL y PostgreSQL, listos para crecer con tu proyecto.' },
-  { tag: 'Automatización', title: 'Herramientas y utilitarios', text: 'Scripts y aplicaciones de escritorio que ahorran horas de trabajo repetitivo.' },
-]
-
 export const GAMES = [
   { title: 'Juegos web', text: 'Juegos para navegador creados con JavaScript y React, jugables en cualquier dispositivo.' },
   { title: 'Juegos móviles', text: 'Prototipos y juegos para Android desarrollados con enfoque en rendimiento y diversión.' },
-  { title: 'Hechos junto a Claude', text: 'Desarrollados en colaboración con IA (Claude) para iterar más rápido sin perder calidad.' },
+  { title: 'Analizados junto con IA', text: 'Analizamos y construimos con apoyo de IA (Claude) para iterar más rápido sin perder calidad.' },
 ]
 
 export const STACK = ['React', 'Flutter', 'Node.js', 'JavaScript', 'PHP', 'Python', 'MySQL', 'PostgreSQL', 'Android', 'iOS']
+
+// Explorador de proyectos (menú "Proyectos"). Edita/añade items aquí.
+// Cada item: { title, tech, text, kind }
+export const PROJECTS = [
+  {
+    id: 'web', label: 'WEB',
+    subs: [
+      { id: 'ecommerce', label: 'E-commerce', items: [
+        { title: 'Tienda móvil con Flutter y MySQL', tech: 'Flutter · MySQL', text: 'Aplicación de tienda en línea conectada a una base de datos MySQL: catálogo de productos, carrito y gestión de pedidos desde el móvil.' },
+      ]},
+      { id: 'corporativas', label: 'Corporativas', items: [
+        { title: 'Catálogo industrial CIRSA', tech: 'HTML · CSS · JavaScript', text: 'Sitio corporativo con catálogo por categorías de producto: acoples, abrazaderas y adaptadores hidráulicos, con fichas claras y navegación por familia.' },
+        { title: 'Portal de salud "Mes del corazón"', tech: 'HTML · PHP', text: 'Sitio informativo de prevención cardiovascular (chequeos médicos, hábitos) con formulario de contacto por correo.' },
+      ]},
+    ],
+  },
+  {
+    id: 'juegos', label: 'JUEGOS',
+    subs: [
+      { id: 'juegos-web', label: 'Web', items: [
+        { title: 'MapleBull Web', tech: 'React · PHP · MySQL', text: 'Portal para un servidor de juego: registro, login, recuperación de contraseña, perfil de cuenta y panel de administración conectado al esquema real del servidor.' },
+        { title: 'Liga de clanes', tech: 'PHP · MySQL', text: 'Sistema web de liga para comunidades de jugadores: clanes, partidas, resultados y tablas de posiciones.' },
+        { title: 'Ranking y monedas (Leaderboard)', tech: 'PHP · API REST', text: 'Servicio para juegos que guarda usuarios, monedas y puntuación, y devuelve el ranking en tiempo real.' },
+      ]},
+      { id: 'juegos-app', label: 'App móvil', items: [] },
+    ],
+  },
+  {
+    id: 'soluciones', label: 'SOLUCIONES',
+    subs: [
+      { id: 'sap', label: 'SAP', items: [] },
+      { id: 'erp', label: 'ERP', items: [
+        { title: 'Sistema de inventario', tech: 'Python · Base de datos', text: 'Control de productos y existencias: altas, bajas, consultas y reportes de stock para pequeños y medianos negocios.' },
+      ]},
+      { id: 'agendas', label: 'Agendas', items: [
+        { title: 'Agenda de citas médicas', tech: 'Web / App móvil', text: 'Gestión de citas para clínicas y consultorios: reserva por paciente y especialista, calendario y control de la atención.' },
+      ]},
+    ],
+  },
+]
