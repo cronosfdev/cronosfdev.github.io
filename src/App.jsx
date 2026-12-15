@@ -168,9 +168,9 @@ export default function App() {
               <span>web, móviles, juegos y sistemas</span>
             </div>
             <div className="stat">
-              <div className="stat-num"><Counter to={3} /></div>
+              <div className="stat-num"><Counter to={6} /></div>
               <b>plataformas</b>
-              <span>Web · Android · iOS</span>
+              <span>Web · Android · iOS · Windows · Linux · Mac</span>
             </div>
           </div>
         
