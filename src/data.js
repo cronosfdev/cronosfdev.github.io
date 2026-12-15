@@ -60,13 +60,14 @@ export const PROJECTS = [
     id: 'juegos', label: 'JUEGOS',
     subs: [
       { id: 'juegos-web', label: 'Web', items: [
+        { title: 'Bull Games TCG — versión web', tech: 'React · TypeScript · Node · Supabase', text: 'Plataforma web de juego de cartas multijugador: tablero con fases de turno, partidas PvP y contra IA, selección de mazos, amigos y chat, rankings, tienda con pagos PayPal y panel de administración. Backend en Node con motor de juego y sockets en tiempo real.' },
         { title: 'MapleBull Web', tech: 'React · PHP · MySQL', text: 'Portal para un servidor de juego: registro, login, recuperación de contraseña, perfil de cuenta y panel de administración conectado al esquema real del servidor.' },
         { title: 'Liga de clanes', tech: 'PHP · MySQL', text: 'Sistema web de liga para comunidades de jugadores: clanes, partidas, resultados y tablas de posiciones.' },
         { title: 'Ranking y monedas (Leaderboard)', tech: 'PHP · API REST', text: 'Servicio para juegos que guarda usuarios, monedas y puntuación, y devuelve el ranking en tiempo real.' },
       ]},
       { id: 'juegos-app', label: 'App móvil', items: [
         { title: 'PlayerTracker', tech: 'Flutter · Android · APIs de juegos', text: 'Tu perfil en todos los juegos: consulta estadísticas, rangos y progreso de jugadores de distintos títulos desde una sola app. Publicada para Android con versiones en distribución, anuncios y compras integradas.' },
-        { title: 'Card Game — TCG para Android', tech: 'Flutter · Android', text: 'Juego de cartas coleccionables (TCG) para móvil: colecciona cartas, arma tu mazo y compite en partidas por turnos.' },
+        { title: 'Bull Games TCG — app Android', tech: 'Flutter · Socket · Android', text: 'Juego de cartas coleccionables (TCG) para móvil: colección, mazos, sobres de cartas, partidas PvP en tiempo real con lobby, amigos y chat, rankings, tienda con Bull Coins y panel de administración.' },
       ]},
     ],
   },
