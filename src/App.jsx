@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import GameCanvas from './GameCanvas.jsx'
+import Art from './Art.jsx'
 import { CONTACT, SERVICES, SCOPE, GAMES, STACK, PROJECTS } from './data.js'
 
 const PATHS = {
@@ -26,13 +27,15 @@ const PATHS = {
   folder: <path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />,
   devices: <><rect x="2" y="4" width="14" height="10" rx="2" /><path d="M6 18h6M9 14v4" /><rect x="18" y="8" width="4" height="10" rx="1.5" /></>,
   arrowup: <path d="M12 19V5M5 12l7-7 7 7" />,
+  chart: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
+  pulse: <path d="M3 12h4l3-8 4 16 3-8h4" />,
   calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></>,
 }
 const Icon = ({ name, size = 28 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{PATHS[name]}</svg>
 )
 
-const SUB_ICON = { ecommerce: 'cart', corporativas: 'building', 'juegos-web': 'web', 'juegos-app': 'mobile', sap: 'db', erp: 'layers', 'a-medida': 'code', utilidades: 'monitor', agendas: 'calendar' }
+const SUB_ICON = { ecommerce: 'cart', corporativas: 'building', 'juegos-web': 'web', 'juegos-app': 'mobile', sap: 'db', erp: 'layers', 'a-medida': 'code', utilidades: 'monitor', agendas: 'calendar', dashboards: 'chart', paneles: 'panel', monitoreo: 'pulse' }
 const GROUP_ICON = { web: 'web', juegos: 'game', soluciones: 'layers' }
 
 function useInView(ref) {
@@ -238,6 +241,7 @@ export default function App() {
               <div className="grid3">
                 {current.items.map((it, i) => (
                   <article className="card pcard" key={it.title}>
+                    {it.art && <div className="art"><Art kind={it.art} /></div>}
                     <div className="pcard-top">
                       {it.img ? <img className={`app-icon${it.portrait ? " portrait" : ""}`} src={it.img} alt={it.title} loading="lazy" /> : <div className="icon"><Icon name={SUB_ICON[sel]} /></div>}
                       <span className="pnum">{String(i + 1).padStart(2, '0')}</span>

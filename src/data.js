@@ -82,6 +82,19 @@ export const PROJECTS = [
         { title: 'Sistema Hotelero', tech: 'PHP · MySQL', text: 'Sistema de gestión para hoteles y hostales: habitaciones y su estado, reservas, hospedaje y alquileres, clientes, consumo de productos y servicios, pagos en varias monedas y control de usuarios por perfiles.' },
         { title: 'Sistema de inventario', tech: 'Python · Base de datos', text: 'Control de productos y existencias: altas, bajas, consultas y reportes de stock para pequeños y medianos negocios.' },
       ]},
+      { id: 'dashboards', label: 'Dashboards', items: [
+        { title: 'Dashboard de analíticas de tienda', art: 'dashboard', tech: 'PHP · Google Analytics 4 · MySQL', text: 'Tablero para una tienda online con métricas de visitas y pedidos conectado a Google Analytics 4, y reportes de pedidos en PDF para exportar o imprimir.' },
+        { title: 'Dashboard de operación (Full Ice)', art: 'dashboard', tech: 'PHP · MySQL · Estadísticas', text: 'Tablero para una empresa de servicios con estadísticas, cotizaciones recibidas, mensajes, formularios y notificaciones en un solo lugar.' },
+      ]},
+      { id: 'paneles', label: 'Paneles admin', items: [
+        { title: 'Panel de administración de comunidad (Dabrezz Retro)', art: 'admin', tech: 'Python · Tkinter · MariaDB', text: 'Panel con roles (Player, Admin, Developer) para gestionar jugadores: búsqueda, baneos, expulsiones, silencios, fecha de acceso, cambio de nick y contraseña, banderas anti-colusión, ajustes del servidor y anuncios a todos los conectados.' },
+        { title: 'CMS de The RIVA Company', art: 'admin', tech: 'React · Supabase', text: 'Panel para editar páginas, menús, pie de página, blog, proyectos, formularios y mensajes, con gestión de usuarios, ajustes del sitio e integración con Search Console.' },
+        { title: 'Panel de administración Full Ice', art: 'admin', tech: 'PHP · MySQL', text: 'Gestión de servicios, precios, equipo, testimonios, textos, tema visual, correo SMTP, formularios y cotizaciones recibidas de todo el sitio web.' },
+        { title: 'Panel de tienda Disfraces Charo', art: 'admin', tech: 'PHP · MySQL · SUNAT', text: 'Administración de productos y pedidos con comprobantes en PDF y módulo de facturación electrónica (SUNAT), más correo de prueba y analíticas.' },
+      ]},
+      { id: 'monitoreo', label: 'Monitoreo de servidores', items: [
+        { title: 'SALUD SERVER — monitor de servidor en vivo', art: 'monitor', tech: 'Python · asyncio · Linux', text: 'Monitor integrado al panel de un servidor de juegos en línea: CPU y RAM del proceso y del sistema, usuarios y salas activas, retraso del bucle de eventos, consultas SQL (tiempo medio, máximo y espera), tráfico de red, relay, hilos y descriptores. Gráficas de 15 minutos, 1 hora y 24 horas, con alertas automáticas con hora y carga del momento. Muy ligero: no expone nada en internet.' },
+      ]},
       { id: 'utilidades', label: 'Utilidades PC', items: [
         { title: 'TRADUCING — Escucha. Traduce. Conecta.', img: '/games/traducing.png', tech: 'Python · Whisper · Piper · Windows', text: 'Traductor de voz en tiempo real para Windows: captura el audio del PC (Meet, Zoom, Discord, navegadores), lo reconoce, lo traduce y lo lee en tu idioma con voz natural, sin configurar nada en esas apps. Funciona con modelos locales sin conexión y también traduce documentos.' },
         { title: 'PC Remote', tech: 'Flutter · Python', text: 'App móvil con inicio de sesión y pantalla de control para manejar tu PC a distancia, junto a un agente en Python que ejecuta las acciones en el equipo.' },
