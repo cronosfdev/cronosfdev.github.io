@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import GameCanvas from './GameCanvas.jsx'
 import Art from './Art.jsx'
 import { CONTACT, SERVICES, SCOPE, GAMES, STACK, PROJECTS } from './data.js'
+import { FAQ, SERVICE_PAGES, SERVICE_LINKS, matchRoute, findSub } from './seo.js'
 
 const PATHS = {
   web: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></>,
@@ -72,31 +73,45 @@ function Counter({ to, prefix = '', suffix = '', duration = 1600 }) {
 
 const TOTAL_PROJECTS = PROJECTS.reduce((n, g) => n + g.subs.reduce((m, x) => m + x.items.length, 0), 0)
 
-const NAV_LEFT = [['inicio', 'Inicio'], ['servicios', 'Servicios']]
-const NAV_RIGHT = [['contacto', 'Contacto']]
 
-export default function App() {
-  const [open, setOpen] = useState(false)
-  const [menu, setMenu] = useState(false)
-  const [showTop, setShowTop] = useState(false)
-  useEffect(() => {
-    const on = () => setShowTop(window.scrollY > 500)
-    on()
-    window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
-  }, [])
-  const [sel, setSel] = useState('ecommerce')
-  const navRef = useRef(null)
-  useEffect(() => {
-    const close = (e) => { if (navRef.current && !navRef.current.contains(e.target)) setMenu(false) }
-    document.addEventListener('click', close)
-    return () => document.removeEventListener('click', close)
-  }, [])
-  const pick = (id) => { setSel(id); setMenu(false); setOpen(false); document.getElementById('proyectos')?.scrollIntoView({ behavior: 'smooth' }) }
-  const group = PROJECTS.find((g) => g.subs.some((x) => x.id === sel))
-  const current = group.subs.find((x) => x.id === sel)
+const ldJson = (obj) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(obj) }} />
+const hasItems = (x) => x.items.length > 0
+
+function ProjectCard({ it, i, icon }) {
+  return (
+    <article className="card pcard">
+      {it.art && <div className="art"><Art kind={it.art} /></div>}
+      <div className="pcard-top">
+        {it.img ? <img className={`app-icon${it.portrait ? ' portrait' : ''}`} src={it.img} alt={it.title} loading="lazy" /> : <div className="icon"><Icon name={icon} /></div>}
+        <span className="pnum">{String(i + 1).padStart(2, '0')}</span>
+      </div>
+      <h3>{it.title}</h3>
+      <p>{it.text}</p>
+      <div className="chips-sm">
+        {it.tech.split(' · ').map((t) => <span key={t}>{t}</span>)}
+      </div>
+    </article>
+  )
+}
+
+function Faq({ items }) {
+  return (
+    <>
+      <div className="faq">
+        {items.map((f) => (
+          <details key={f.q}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+      {ldJson({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })}
+    </>
+  )
+}
+
+function ContactSection() {
   const [form, setForm] = useState({ nombre: '', email: '', mensaje: '' })
-
   const send = (e) => {
     e.preventDefault()
     const subject = encodeURIComponent(`Consulta web — ${form.nombre}`)
@@ -104,218 +119,101 @@ export default function App() {
     window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`
   }
   const change = (k) => (e) => setForm({ ...form, [k]: e.target.value })
+  return (
+    <section id="contacto" className="section">
+      <div className="container contact">
+        <div>
+          <p className="eyebrow">Hablemos</p>
+          <h2>Cuéntanos tu idea</h2>
+          <p className="lead">Escríbenos y te respondemos con una propuesta para tu app, sitio web o sistema a medida.</p>
+          <ul className="info">
+            <li><Icon name="mail" /><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+            <li><Icon name="phone" /><a href={CONTACT.whatsapp} target="_blank" rel="noreferrer">{CONTACT.phoneDisplay} (WhatsApp)</a></li>
+            <li><Icon name="pin" /><span>{CONTACT.location}</span></li>
+          </ul>
+        </div>
+        <form className="card form" onSubmit={send}>
+          <label>Nombre<input required value={form.nombre} onChange={change('nombre')} placeholder="Tu nombre" /></label>
+          <label>Correo<input required type="email" value={form.email} onChange={change('email')} placeholder="tu@correo.com" /></label>
+          <label>Mensaje<textarea required rows="5" value={form.mensaje} onChange={change('mensaje')} placeholder="¿Qué necesitas construir?" /></label>
+          <button className="btn btn-grad" type="submit">Enviar mensaje</button>
+        </form>
+      </div>
+    </section>
+  )
+}
+
+function Layout({ onPick, children }) {
+  const [open, setOpen] = useState(false)
+  const [menu, setMenu] = useState(false)
+  const [showTop, setShowTop] = useState(false)
+  const navRef = useRef(null)
+  useEffect(() => {
+    const on = () => setShowTop(window.scrollY > 500)
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    const close = (e) => { if (navRef.current && !navRef.current.contains(e.target)) setMenu(false) }
+    document.addEventListener('click', close)
+    return () => { window.removeEventListener('scroll', on); document.removeEventListener('click', close) }
+  }, [])
+  const subHref = (x) => (hasItems(x) ? `/proyectos/${x.id}/` : '/#proyectos')
+  const subClick = (x) => (e) => { setMenu(false); setOpen(false); if (onPick) { e.preventDefault(); onPick(x.id) } }
+  const close = () => setOpen(false)
 
   return (
     <>
       <header className="nav">
         <div className="container nav-inner">
-          <a href="#inicio" className="brand" aria-label="CRONOSF DEV">
+          <a href="/" className="brand" aria-label="CRONOSF DEV">
             <img src="/logos/logo_cronosf_test1.jpg" alt="" width="40" height="40" />
-            <span className="brand-text">
-              <b>CRONOS<i>F</i></b>
-              <small>DEV</small>
-            </span>
+            <span className="brand-text"><b>CRONOS<i>F</i></b><small>DEV</small></span>
           </a>
           <nav className={`links ${open ? 'open' : ''}`}>
-            {NAV_LEFT.map(([id, label]) => (
-              <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>
-            ))}
+            <a href="/" onClick={close}>Inicio</a>
+            <a href="/#servicios" onClick={close}>Servicios</a>
             <div className={`dd ${menu ? 'show' : ''}`} ref={navRef} onMouseEnter={() => setMenu(true)} onMouseLeave={() => setMenu(false)}>
               <button type="button" className="dd-btn" aria-expanded={menu} onClick={() => setMenu(!menu)}>Proyectos <span aria-hidden>▾</span></button>
               <div className="dd-panel">
                 {PROJECTS.map((g) => (
                   <div className="dd-col" key={g.id}>
                     <strong>{g.label}</strong>
-                    {g.subs.map((x) => (
-                      <button type="button" key={x.id} onClick={() => pick(x.id)}>{x.label}</button>
-                    ))}
+                    {g.subs.map((x) => <a key={x.id} href={subHref(x)} onClick={subClick(x)}>{x.label}</a>)}
                   </div>
                 ))}
               </div>
             </div>
-            {NAV_RIGHT.map(([id, label]) => (
-              <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>
-            ))}
-            <a href="#contacto" className="btn btn-grad small" onClick={() => setOpen(false)}>Contáctanos</a>
+            <a href="/#contacto" onClick={close}>Contacto</a>
+            <a href="/#contacto" className="btn btn-grad small" onClick={close}>Contáctanos</a>
           </nav>
-          <button className="burger" aria-label="Menú" onClick={() => setOpen(!open)}>
-            <span /><span /><span />
-          </button>
+          <button className="burger" aria-label="Menú" onClick={() => setOpen(!open)}><span /><span /><span /></button>
         </div>
       </header>
 
-      <main>
-        <section id="inicio" className="hero">
-          <div className="container hero-grid">
-            <div>
-              <p className="eyebrow">Web · Apps · Solutions</p>
-              <h1>
-                Ideas en código,<br />
-                <span className="grad-text">soluciones reales.</span>
-              </h1>
-              <p className="lead">
-                Somos una empresa de desarrollo profesional con más de <b>15 años de experiencia</b> creando
-                aplicaciones móviles, sitios web y sistemas a medida desde Lima, Perú.
-              </p>
-              <div className="cta">
-                <a href="#proyectos" className="btn btn-grad">Ver proyectos</a>
-                <a href="#contacto" className="btn btn-outline">Contáctanos</a>
-              </div>
-            </div>
-            <div className="hero-visual">
-              <div className="glow" />
-              <img src="/logos/banner-cronosf-dev.jpg" alt="CRONOSF DEV — Web · Apps · Solutions" />
-              <ul className="chips">
-                {STACK.map((s) => <li key={s}>{s}</li>)}
-              </ul>
-            </div>
-          </div>
-          <div className="container stats">
-            <div className="stat">
-              <div className="stat-icon"><Icon name="clock" size={24} /></div>
-              <div className="stat-num"><Counter to={15} prefix="+" /></div>
-              <b>años de experiencia</b>
-              <span>desarrollando software profesional</span>
-            </div>
-            <div className="stat">
-              <div className="stat-icon"><Icon name="folder" size={24} /></div>
-              <div className="stat-num"><Counter to={TOTAL_PROJECTS} prefix="+" /></div>
-              <b>proyectos en portafolio</b>
-              <span>web, móviles, juegos y sistemas</span>
-            </div>
-            <div className="stat">
-              <div className="stat-icon"><Icon name="devices" size={24} /></div>
-              <div className="stat-num"><Counter to={6} /></div>
-              <b>plataformas</b>
-              <span>Web · Android · iOS · Windows · Linux · Mac</span>
-            </div>
-          </div>
-        
-</section>
-
-        <section id="servicios" className="section">
-          <div className="container">
-            <p className="eyebrow">Tu proyecto, nuestra tecnología</p>
-            <h2>Servicios</h2>
-            <div className="grid4">
-              {SERVICES.map((s) => (
-                <article className="card" key={s.title}>
-                  <div className="icon"><Icon name={s.icon} /></div>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </article>
-              ))}
-            </div>
-            <div className="sub-head">
-              <p className="eyebrow">Todo en un solo equipo</p>
-              <h3 className="sub">Soluciones a tu alcance</h3>
-            </div>
-            <div className="scope">
-              {SCOPE.map((s) => (
-                <div className="scope-item" key={s.title}>
-                  <div className="scope-icon"><Icon name={s.icon} size={22} /></div>
-                  <div><b>{s.title}</b><span>{s.text}</span></div>
-                </div>
-              ))}
-            </div>
-
-          </div>
-        </section>
-
-        <section id="proyectos" className="section alt">
-          <div className="container">
-            <p className="eyebrow">Experiencia comprobada</p>
-            <h2>Proyectos</h2>
-            <div className="ptabs">
-              {PROJECTS.map((g) => (
-                <div key={g.id} className="pgroup">
-                  <span><Icon name={GROUP_ICON[g.id]} size={16} /> {g.label}</span>
-                  {g.subs.map((x) => (
-                    <button type="button" key={x.id} className={x.id === sel ? 'on' : ''} onClick={() => setSel(x.id)}><Icon name={SUB_ICON[x.id]} size={15} /> {x.label}</button>
-                  ))}
-                </div>
-              ))}
-            </div>
-            <h3 className="path"><Icon name={SUB_ICON[sel]} size={20} /> {group.label} <i>/</i> {current.label} <em>{current.items.length} {current.items.length === 1 ? "proyecto" : "proyectos"}</em></h3>
-            {current.items.length ? (
-              <div className="grid3">
-                {current.items.map((it, i) => (
-                  <article className="card pcard" key={it.title}>
-                    {it.art && <div className="art"><Art kind={it.art} /></div>}
-                    <div className="pcard-top">
-                      {it.img ? <img className={`app-icon${it.portrait ? " portrait" : ""}`} src={it.img} alt={it.title} loading="lazy" /> : <div className="icon"><Icon name={SUB_ICON[sel]} /></div>}
-                      <span className="pnum">{String(i + 1).padStart(2, '0')}</span>
-                    </div>
-                    <h3>{it.title}</h3>
-                    <p>{it.text}</p>
-                    <div className="chips-sm">
-                      {it.tech.split(' · ').map((t) => <span key={t}>{t}</span>)}
-                    </div>
-                  </article>
-
-                ))}
-              </div>
-            ) : (
-              <div className="card empty">
-                <h3>Próximamente en esta categoría</h3>
-                <p>Estamos preparando esta galería. Si buscas una solución de {current.label}, <a href="#contacto">cuéntanos tu caso</a>.</p>
-              </div>
-            )}
-
-            <div className="games">
-              <div>
-                <p className="eyebrow">Level up</p>
-                <h2>Juegos</h2>
-                <p className="lead narrow">También desarrollamos videojuegos multijugador, de cartas y 2D, construidos con apoyo de IA para llegar más rápido al siguiente nivel.</p>
-                <div className="game-list">
-                  {GAMES.map((g, i) => (
-                    <article className="game-item" key={g.title}>
-                      <div className="icon"><Icon name={['web', 'mobile', 'bulb'][i]} /></div>
-                      <div><h3>{g.title}</h3><p>{g.text}</p></div>
-                    </article>
-                  ))}
-                </div>
-              </div>
-              <div className="console">
-                <div className="console-bar"><i /><i /><i /><span>CRONOSF_RUNNER.exe</span></div>
-                <GameCanvas />
-                <div className="console-foot">▶ demo 2D · hecho con canvas</div>
-              </div>
-            </div>
-          
-</div>
-        </section>
-
-        <section id="contacto" className="section">
-          <div className="container contact">
-            <div>
-              <p className="eyebrow">Hablemos</p>
-              <h2>Cuéntanos tu idea</h2>
-              <p className="lead">Escríbenos y te respondemos con una propuesta para tu app, sitio web o sistema a medida.</p>
-              <ul className="info">
-                <li><Icon name="mail" /><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-                <li><Icon name="phone" /><a href={CONTACT.whatsapp} target="_blank" rel="noreferrer">{CONTACT.phoneDisplay} (WhatsApp)</a></li>
-                <li><Icon name="pin" /><span>{CONTACT.location}</span></li>
-              </ul>
-            </div>
-            <form className="card form" onSubmit={send}>
-              <label>Nombre<input required value={form.nombre} onChange={change('nombre')} placeholder="Tu nombre" /></label>
-              <label>Correo<input required type="email" value={form.email} onChange={change('email')} placeholder="tu@correo.com" /></label>
-              <label>Mensaje<textarea required rows="5" value={form.mensaje} onChange={change('mensaje')} placeholder="¿Qué necesitas construir?" /></label>
-              <button className="btn btn-grad" type="submit">Enviar mensaje</button>
-            </form>
-          </div>
-        </section>
-      </main>
+      <main>{children}</main>
 
       <footer className="footer">
-        <div className="container foot-inner">
-          <div className="brand">
-            <img src="/logos/logo_cronosf_test1.jpg" alt="" width="32" height="32" />
-            <span className="brand-text"><b>CRONOS<i>F</i></b><small>DEV</small></span>
+        <div className="container">
+          <div className="foot-cols">
+            <div>
+              <div className="brand">
+                <img src="/logos/logo_cronosf_test1.jpg" alt="" width="32" height="32" />
+                <span className="brand-text"><b>CRONOS<i>F</i></b><small>DEV</small></span>
+              </div>
+              <p className="foot-text">Desarrollador web y de apps móviles en Lima, Perú. Desarrollo y soluciones a medida.</p>
+            </div>
+            <nav aria-label="Servicios">
+              <strong>Servicios</strong>
+              {SERVICE_PAGES.map((p, i) => <a key={p.slug} href={SERVICE_LINKS[i]}>{p.crumb}</a>)}
+            </nav>
+            <nav aria-label="Proyectos">
+              <strong>Proyectos</strong>
+              {PROJECTS.flatMap((g) => g.subs).filter(hasItems).map((x) => <a key={x.id} href={`/proyectos/${x.id}/`}>{x.label}</a>)}
+            </nav>
           </div>
-          <span>Web · Apps · Solutions</span>
-          <span>© {new Date().getFullYear()} CRONOSF DEV · Lima, Perú</span>
+          <div className="foot-inner">
+            <span>Web · Apps · Solutions</span>
+            <span>© {new Date().getFullYear()} CRONOSF DEV · Lima, Perú</span>
+          </div>
         </div>
       </footer>
 
@@ -323,5 +221,268 @@ export default function App() {
         <Icon name="arrowup" size={22} />
       </button>
     </>
+  )
+}
+
+function Home({ sel, setSel }) {
+  const group = PROJECTS.find((g) => g.subs.some((x) => x.id === sel))
+  const current = group.subs.find((x) => x.id === sel)
+  return (
+    <>
+      <section id="inicio" className="hero">
+        <div className="container hero-grid">
+          <div>
+            <h1 className="eyebrow">Desarrollador web · Apps móviles · Software a medida en Lima, Perú</h1>
+            <div className="slogan">
+              Ideas en código,<br />
+              <span className="grad-text">soluciones reales.</span>
+            </div>
+            <p className="lead">
+              Somos desarrolladores web y de aplicaciones móviles con más de <b>15 años de experiencia</b>. Ofrecemos
+              desarrollo a medida y soluciones a medida: sitios web, apps para Android e iOS y sistemas para tu negocio, desde Lima, Perú.
+            </p>
+            <div className="cta">
+              <a href="/#proyectos" className="btn btn-grad">Ver proyectos</a>
+              <a href="/#contacto" className="btn btn-outline">Contáctanos</a>
+            </div>
+          </div>
+          <div className="hero-visual">
+            <div className="glow" />
+            <img src="/logos/banner-cronosf-dev.jpg" alt="CRONOSF DEV — desarrollador web y de apps móviles" />
+            <ul className="chips">{STACK.map((s) => <li key={s}>{s}</li>)}</ul>
+          </div>
+        </div>
+        <div className="container stats">
+          <div className="stat">
+            <div className="stat-icon"><Icon name="clock" size={24} /></div>
+            <div className="stat-num"><Counter to={15} prefix="+" /></div>
+            <b>años de experiencia</b>
+            <span>desarrollando software profesional</span>
+          </div>
+          <div className="stat">
+            <div className="stat-icon"><Icon name="folder" size={24} /></div>
+            <div className="stat-num"><Counter to={TOTAL_PROJECTS} prefix="+" /></div>
+            <b>proyectos en portafolio</b>
+            <span>web, móviles, juegos y sistemas</span>
+          </div>
+          <div className="stat">
+            <div className="stat-icon"><Icon name="devices" size={24} /></div>
+            <div className="stat-num"><Counter to={6} /></div>
+            <b>plataformas</b>
+            <span>Web · Android · iOS · Windows · Linux · Mac</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="servicios" className="section">
+        <div className="container">
+          <p className="eyebrow">Tu proyecto, nuestra tecnología</p>
+          <h2>Servicios de desarrollo web, apps y software a medida</h2>
+          <div className="grid4">
+            {SERVICES.map((s, i) => (
+              <article className="card" key={s.title}>
+                <div className="icon"><Icon name={s.icon} /></div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+                <a className="more" href={SERVICE_LINKS[i]}>Ver más →</a>
+              </article>
+            ))}
+          </div>
+          <div className="sub-head">
+            <p className="eyebrow">Todo en un solo equipo</p>
+            <h3 className="sub">Soluciones a tu alcance</h3>
+          </div>
+          <div className="scope">
+            {SCOPE.map((s) => (
+              <div className="scope-item" key={s.title}>
+                <div className="scope-icon"><Icon name={s.icon} size={22} /></div>
+                <div><b>{s.title}</b><span>{s.text}</span></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="proyectos" className="section alt">
+        <div className="container">
+          <p className="eyebrow">Experiencia comprobada</p>
+          <h2>Proyectos</h2>
+          <div className="ptabs">
+            {PROJECTS.map((g) => (
+              <div key={g.id} className="pgroup">
+                <span><Icon name={GROUP_ICON[g.id]} size={16} /> {g.label}</span>
+                {g.subs.map((x) => (
+                  <button type="button" key={x.id} className={x.id === sel ? 'on' : ''} onClick={() => setSel(x.id)}><Icon name={SUB_ICON[x.id]} size={15} /> {x.label}</button>
+                ))}
+              </div>
+            ))}
+          </div>
+          <h3 className="path">
+            <Icon name={SUB_ICON[sel]} size={20} /> {group.label} <i>/</i> {current.label}{' '}
+            <em>{current.items.length} {current.items.length === 1 ? 'proyecto' : 'proyectos'}</em>
+            {hasItems(current) && <a className="more" href={`/proyectos/${current.id}/`}>Ver página →</a>}
+          </h3>
+          {hasItems(current) ? (
+            <div className="grid3">
+              {current.items.map((it, i) => <ProjectCard key={it.title} it={it} i={i} icon={SUB_ICON[sel]} />)}
+            </div>
+          ) : (
+            <div className="card empty">
+              <h3>Próximamente en esta categoría</h3>
+              <p>Estamos preparando esta galería. Si buscas una solución de {current.label}, <a href="/#contacto">cuéntanos tu caso</a>.</p>
+            </div>
+          )}
+
+          <div className="games">
+            <div>
+              <p className="eyebrow">Level up</p>
+              <h2>Juegos</h2>
+              <p className="lead narrow">También desarrollamos videojuegos multijugador, de cartas y 2D, construidos con apoyo de IA para llegar más rápido al siguiente nivel.</p>
+              <div className="game-list">
+                {GAMES.map((g, i) => (
+                  <article className="game-item" key={g.title}>
+                    <div className="icon"><Icon name={['web', 'mobile', 'bulb'][i]} /></div>
+                    <div><h3>{g.title}</h3><p>{g.text}</p></div>
+                  </article>
+                ))}
+              </div>
+            </div>
+            <div className="console">
+              <div className="console-bar"><i /><i /><i /><span>CRONOSF_RUNNER.exe</span></div>
+              <GameCanvas />
+              <div className="console-foot">▶ demo 2D · hecho con canvas</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" className="section">
+        <div className="container">
+          <p className="eyebrow">Resolvemos tus dudas</p>
+          <h2>Preguntas frecuentes</h2>
+          <Faq items={FAQ} />
+        </div>
+      </section>
+
+      <ContactSection />
+    </>
+  )
+}
+
+function Crumbs({ items }) {
+  return (
+    <nav className="crumbs" aria-label="Migas de pan">
+      {items.map(([label, href], i) => (
+        <span key={label}>{href ? <a href={href}>{label}</a> : <b>{label}</b>}{i < items.length - 1 && ' / '}</span>
+      ))}
+    </nav>
+  )
+}
+
+function ServicePage({ page }) {
+  const relatedSubs = page.related.map(findSub).filter(Boolean).filter(hasItems)
+  return (
+    <>
+      <section className="page-hero">
+        <div className="container">
+          <Crumbs items={[['Inicio', '/'], ['Servicios', '/#servicios'], [page.crumb]]} />
+          <p className="eyebrow">{page.eyebrow}</p>
+          <h1 className="page-title">{page.h1}</h1>
+          {page.intro.map((t) => <p className="lead wide" key={t}>{t}</p>)}
+          <div className="cta">
+            <a href="#contacto" className="btn btn-grad">Cotiza tu proyecto</a>
+            <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" className="btn btn-outline">Escríbenos por WhatsApp</a>
+          </div>
+        </div>
+      </section>
+      <section className="section alt">
+        <div className="container">
+          <h2>Qué incluye</h2>
+          <div className="grid3">
+            {page.points.map((p) => (
+              <article className="card" key={p.t}>
+                <div className="icon"><Icon name={p.icon} /></div>
+                <h3>{p.t}</h3>
+                <p>{p.d}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      {relatedSubs.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <h2>Proyectos relacionados</h2>
+            <div className="related">
+              {relatedSubs.map((x) => (
+                <a key={x.id} className="rel-card" href={`/proyectos/${x.id}/`}>
+                  <Icon name={SUB_ICON[x.id]} size={22} />
+                  <b>{x.label}</b>
+                  <span>{x.items.length} {x.items.length === 1 ? 'proyecto' : 'proyectos'}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+      <section className="section alt">
+        <div className="container">
+          <h2>Preguntas frecuentes</h2>
+          <Faq items={FAQ} />
+        </div>
+      </section>
+      <ContactSection />
+      {ldJson({ '@context': 'https://schema.org', '@type': 'Service', name: page.h1, description: page.description, areaServed: 'PE', provider: { '@type': 'ProfessionalService', name: 'CRONOSF DEV', url: 'https://cronosfdev.github.io/' } })}
+    </>
+  )
+}
+
+function ProjectsPage({ subId }) {
+  const sub = findSub(subId)
+  const group = PROJECTS.find((g) => g.subs.some((x) => x.id === subId))
+  return (
+    <>
+      <section className="page-hero">
+        <div className="container">
+          <Crumbs items={[['Inicio', '/'], ['Proyectos', '/#proyectos'], [`${sub.label}`]]} />
+          <p className="eyebrow">{group.label}</p>
+          <h1 className="page-title">Proyectos de {sub.label}</h1>
+          <p className="lead wide">
+            Estos son proyectos de {sub.label.toLowerCase()} ({group.label.toLowerCase()}) desarrollados por CRONOSF DEV, desarrolladores web y de apps móviles en Lima, Perú.
+            Cada uno se hizo a medida, con tecnología moderna y pensando en el negocio de nuestro cliente.
+          </p>
+          <div className="ptabs plain">
+            {PROJECTS.flatMap((g) => g.subs).filter(hasItems).map((x) => (
+              <a key={x.id} className={`pill ${x.id === subId ? 'on' : ''}`} href={`/proyectos/${x.id}/`}><Icon name={SUB_ICON[x.id]} size={15} /> {x.label}</a>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section alt">
+        <div className="container">
+          <div className="grid3">
+            {sub.items.map((it, i) => <ProjectCard key={it.title} it={it} i={i} icon={SUB_ICON[sub.id]} />)}
+          </div>
+          <div className="cta center">
+            <a href="#contacto" className="btn btn-grad">¿Necesitas algo similar? Cotiza</a>
+            <a href="/" className="btn btn-outline">Volver al inicio</a>
+          </div>
+        </div>
+      </section>
+      <ContactSection />
+    </>
+  )
+}
+
+export default function App({ path = '/' }) {
+  const route = matchRoute(path)
+  const [sel, setSel] = useState(route.sub || 'ecommerce')
+  const pick = (id) => { setSel(id); document.getElementById('proyectos')?.scrollIntoView({ behavior: 'smooth' }) }
+  return (
+    <Layout onPick={route.kind === 'home' ? pick : null}>
+      {route.kind === 'service' && <ServicePage page={route.page} />}
+      {route.kind === 'project' && <ProjectsPage subId={route.sub} />}
+      {route.kind === 'home' && <Home sel={sel} setSel={setSel} />}
+    </Layout>
   )
 }
